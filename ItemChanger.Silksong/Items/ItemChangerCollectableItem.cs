@@ -17,12 +17,14 @@ namespace ItemChanger.Silksong.Items
         {
             CollectableItem item = CollectableItemManager.GetItemByName(CollectableName);
             item.Get(showPopup: false);
+            
         }
 
         public override bool Redundant()
         {
             CollectableItem item = CollectableItemManager.GetItemByName(CollectableName);
             return !item.CanGetMore();
+
         }
 
         /* reference implementation - not fully tested
