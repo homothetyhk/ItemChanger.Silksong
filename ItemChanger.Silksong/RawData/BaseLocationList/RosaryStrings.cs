@@ -4,6 +4,7 @@ using ItemChanger.Serialization;
 using ItemChanger.Silksong.Containers;
 using ItemChanger.Silksong.Locations;
 using ItemChanger.Silksong.Serialization;
+using ItemChanger.Silksong.Tags;
 using ItemChanger.Tags;
 
 namespace ItemChanger.Silksong.RawData;
@@ -217,5 +218,138 @@ internal static partial class BaseLocationList
         FlingType = Enums.FlingType.DirectDeposit,
         Correction = new(0, -1.4f),
         Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny }, SmallFleaPrefabs]
+    };
+
+    public static Location Heavy_Rosary_Necklace__Choral_Chambers => new ObjectLocation
+    {
+        Name = LocationNames.Heavy_Rosary_Necklace__Choral_Chambers,
+        SceneName = SceneNames.Song_04,
+        ObjectName = "Collectable Item Pickup",
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = new(0, -1.4f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, LowPriority = true }, SmallFleaPrefabs]
+    };
+
+    public static Location Heavy_Rosary_Necklace__Whispering_Vaults => new ObjectLocation
+    {
+        Name = LocationNames.Heavy_Rosary_Necklace__Whispering_Vaults,
+        SceneName = SceneNames.Library_09,
+        ObjectName = "Collectable Item Pickup (1)",
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = new(0, -1.4f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, LowPriority = true }]
+    };
+
+    public static Location Pale_Rosary_Necklace__Far_Fields => new AntStringLocation
+    {
+        Name = LocationNames.Pale_Rosary_Necklace__Far_Fields,
+        SceneName = SceneNames.Bone_East_24,
+        ObjectName = "ant_item_string"
+    };
+
+    public static Location Pale_Rosary_Necklace__High_Halls_Vault => new DualLocation
+    {
+        Name = LocationNames.Pale_Rosary_Necklace__High_Halls_Vault,
+        SceneName = SceneNames.Hang_06_bank,
+        Test = new PDBool(nameof(PlayerData.rosaryThievesInBank)),
+        FalseLocation = new ObjectLocation
+        {
+            Name = LocationNames.Pale_Rosary_Necklace__High_Halls_Vault,
+            SceneName = SceneNames.Hang_06_bank,
+            ObjectName = "Thief Scene Control/Thieves Not Here/Chest",
+            Correction = default,
+            Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Chest, Priority = true }]
+        },
+        TrueLocation = new ObjectLocation
+        {
+            Name = LocationNames.Pale_Rosary_Necklace__High_Halls_Vault,
+            SceneName = SceneNames.Hang_06_bank,
+            ObjectName = "Thief Scene Control/Thieves Here/Chest",
+            Correction = default,
+            Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Chest, Priority = true }]
+        }
+    };
+
+    public static Location Rosary_Necklace__Choral_Chambers_Gourmand => new ObjectLocation
+    {
+        Name = LocationNames.Rosary_Necklace__Choral_Chambers_Gourmand,
+        SceneName = SceneNames.Song_09,
+        ObjectName = "Collectable Item Pickup",
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = new(0, -1.4f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, LowPriority = true }, SmallFleaPrefabs]
+    };
+
+    public static Location Rosary_Necklace__Choral_Chambers_Whiteward => new ObjectLocation
+    {
+        Name = LocationNames.Rosary_Necklace__Choral_Chambers_Whiteward,
+        SceneName = SceneNames.Song_07,
+        ObjectName = "Collectable Item Pickup",
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = new(0, -1.4f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, LowPriority = true }, SmallFleaPrefabs]
+    };
+
+    public static Location Rosary_Necklace__Hunters_March => new AntStringLocation
+    {
+        Name = LocationNames.Rosary_Necklace__Hunters_March,
+        SceneName = SceneNames.Ant_04_left,
+        ObjectName = "ant_item_string"
+    };
+
+    //public const string Rosary_Necklace__Quest_Pilgrims = "Rosary_Necklace-Quest_Pilgrims"; // Garb of the Pilgrims quest reward
+
+    public static Location Rosary_Necklace__Wisp_Thicket => new DualLocation
+    {
+        Name = LocationNames.Rosary_Necklace__Wisp_Thicket,
+        SceneName = SceneNames.Wisp_02,
+        Test = new SDBool(SceneNames.Wisp_02, "Breakable Hang Sack 3 (1)"),
+        FalseLocation = new DelayedShinyLocation
+        {
+            Name = LocationNames.Rosary_Necklace__Wisp_Thicket,
+            SceneName = SceneNames.Wisp_02,
+            ObjectName = "Collectable Scene/Collectable Item Pickup",
+            Correction = default,
+            GiveEarly = new BoxedBool { Value = true }
+        },
+        TrueLocation = new ObjectLocation
+        {
+            Name = LocationNames.Rosary_Necklace__Wisp_Thicket,
+            SceneName = SceneNames.Wisp_02,
+            ObjectName = "Collectable Scene/Collectable Item Pickup",
+            Correction = default,
+            ForceDefaultContainer = true,
+            Tags = [new OriginalContainerTag{ ContainerType = ContainerNames.Shiny, Force = true }, new ShinyNoFlingTag()]
+        }
+    };
+
+    public static Location Rosary_String__Far_Fields_Seamstress => new ObjectLocation
+    {
+        Name = LocationNames.Rosary_String__Far_Fields_Seamstress,
+        SceneName = SceneNames.Bone_East_14,
+        ObjectName = "Collectable Item Pickup",
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = new(0, -1.4f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, LowPriority = true }, SmallFleaPrefabs]
+    };
+
+    public static Location Rosary_String__Shellwood_Bench => new ObjectLocation
+    {
+        Name = LocationNames.Rosary_String__Shellwood_Bench,
+        SceneName = SceneNames.Shellwood_01b,
+        ObjectName = "Collectable Item Pickup",
+        FlingType = Enums.FlingType.StraightUp,
+        Correction = new(0, -1.4f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny }, SmallFleaPrefabs]
+    };
+
+    public static Location Rosary_String__Shellwood_Chapel => new ObjectLocation
+    {
+        Name = LocationNames.Rosary_String__Shellwood_Chapel,
+        SceneName = SceneNames.Shellwood_25,
+        ObjectName = "Collectable Item Pickup (1)",
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = new(0, -1.4f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, LowPriority = true }, SmallFleaPrefabs]
     };
 }

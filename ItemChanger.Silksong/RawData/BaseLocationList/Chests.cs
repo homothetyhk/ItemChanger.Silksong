@@ -45,35 +45,6 @@ internal static partial class BaseLocationList
         }
     };
 
-    public static Location Pale_Rosary_Necklace__High_Halls_Vault => new DualLocation
-    {
-        Name = LocationNames.Pale_Rosary_Necklace__High_Halls_Vault,
-        SceneName = SceneNames.Hang_06_bank,
-        Test = new PDBool(nameof(PlayerData.rosaryThievesInBank)),
-        FalseLocation = new ObjectLocation
-        {
-            Name = LocationNames.Pale_Rosary_Necklace__High_Halls_Vault,
-            SceneName = SceneNames.Hang_06_bank,
-            ObjectName = "Thief Scene Control/Thieves Not Here/Chest",
-            Correction = default,
-        }.WithTag(new OriginalContainerTag
-        {
-            ContainerType = ContainerNames.Chest,
-            Priority = true,
-        }),
-        TrueLocation = new ObjectLocation
-        {
-            Name = LocationNames.Pale_Rosary_Necklace__High_Halls_Vault,
-            SceneName = SceneNames.Hang_06_bank,
-            ObjectName = "Thief Scene Control/Thieves Here/Chest",
-            Correction = default,
-        }.WithTag(new OriginalContainerTag
-        {
-            ContainerType = ContainerNames.Chest,
-            Priority = true,
-        }),
-    };
-
     // 85 rosaries
     public static Location Rosary_Chest__Choral_Chambers_Northwest => new ObjectLocation
     {
