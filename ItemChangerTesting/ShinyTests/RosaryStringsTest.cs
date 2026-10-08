@@ -1,5 +1,6 @@
 ﻿using Benchwarp.Data;
 using ItemChanger.Silksong.RawData;
+using ItemChanger.Silksong.Serialization;
 using ItemChanger.Silksong.StartDefs;
 
 namespace ItemChangerTesting.ShinyTests;
@@ -11,6 +12,14 @@ internal class RosaryStringsTest : AbstractShinyPlacementTest<RosaryStringsTest>
     protected override string MenuDescription => "Test all rosary string (item) locations.";
 
     protected override int Revision => 2026100500;
+
+    protected override void OnEnterGame()
+    {
+        base.OnEnterGame();
+
+        new SDBool(SceneNames.Shellwood_25, "Shellwood Twig Wall (4)").Value = true;
+        new SDBool(SceneNames.Shellwood_25, "Witch Cluster Vine").Value = true;
+    }
 
     protected override IReadOnlyList<(StartDef StartDef, IReadOnlyList<string> LocationNames)> LocationTests =>
     [
@@ -32,5 +41,16 @@ internal class RosaryStringsTest : AbstractShinyPlacementTest<RosaryStringsTest>
         (new CoordinateStartDef { SceneName = SceneNames.Under_07c, X = 77, Y = 77, RespawnFacingRight = false }, [LocationNames.Frayed_Rosary__Underworks_Choral_Exit]),
         (new CoordinateStartDef { SceneName = SceneNames.Under_12, X = 25, Y = 12, RespawnFacingRight = false }, [LocationNames.Frayed_Rosary__Underworks_Ventrica]),
         (new CoordinateStartDef { SceneName = SceneNames.Crawl_02, X = 4, Y = 144, RespawnFacingRight = false }, [LocationNames.Frayed_Rosary__Wormways]),
+        (new CoordinateStartDef { SceneName = SceneNames.Song_04, X = 124.5f, Y = 39, RespawnFacingRight = false }, [LocationNames.Heavy_Rosary_Necklace__Choral_Chambers]),
+        (new CoordinateStartDef { SceneName = SceneNames.Library_09, X = 18.5f, Y = 38, RespawnFacingRight = false }, [LocationNames.Heavy_Rosary_Necklace__Whispering_Vaults]),
+        (new CoordinateStartDef { SceneName = SceneNames.Bone_East_24, X = 231.5f, Y = 66, RespawnFacingRight = true }, [LocationNames.Pale_Rosary_Necklace__Far_Fields]),
+        (new CoordinateStartDef { SceneName = SceneNames.Hang_06_bank, X = 76, Y = 36, RespawnFacingRight = false }, [LocationNames.Pale_Rosary_Necklace__High_Halls_Vault]),
+        (new CoordinateStartDef { SceneName = SceneNames.Song_09, X = 41.5f, Y = 10, RespawnFacingRight = false }, [LocationNames.Rosary_Necklace__Choral_Chambers_Gourmand]),
+        (new CoordinateStartDef { SceneName = SceneNames.Song_07, X = 7, Y = 6, RespawnFacingRight = false }, [LocationNames.Rosary_Necklace__Choral_Chambers_Whiteward]),
+        (new CoordinateStartDef { SceneName = SceneNames.Ant_04_left, X = 80, Y = 26, RespawnFacingRight = true }, [LocationNames.Rosary_Necklace__Hunters_March]),
+        (new CoordinateStartDef { SceneName = SceneNames.Wisp_02, X = 118.5f, Y = 38, RespawnFacingRight = false }, [LocationNames.Rosary_Necklace__Wisp_Thicket]),
+        (new CoordinateStartDef { SceneName = SceneNames.Bone_East_14, X = 10, Y = 9, RespawnFacingRight = true }, [LocationNames.Rosary_String__Far_Fields_Seamstress]),
+        (new CoordinateStartDef { SceneName = SceneNames.Shellwood_01b, X = 34, Y = 74, RespawnFacingRight = false }, [LocationNames.Rosary_String__Shellwood_Bench]),
+        (new CoordinateStartDef { SceneName = SceneNames.Shellwood_25, X = 77, Y = 27, RespawnFacingRight = true }, [LocationNames.Rosary_String__Shellwood_Chapel])
     ];
 }
