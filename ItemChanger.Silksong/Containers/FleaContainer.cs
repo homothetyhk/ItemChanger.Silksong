@@ -57,11 +57,7 @@ public enum FleaContainerType
     /// <summary>
     /// Trapped in ice.
     /// </summary>
-    Ice,
-    /// <summary>
-    /// Being carried by an "aspid".
-    /// </summary>
-    Aspid
+    Ice
 }
 
 
@@ -219,10 +215,6 @@ public class FleaContainer : Container
             case FleaContainerType.Scared:
                 ReplaceObtainedCheck(obj.LocateMyFSM("Control"), "Check State", info);
                 AddGiveEffectToFsm(obj.LocateMyFSM("Control"), info);
-                return;
-            case FleaContainerType.Aspid:
-                ReplaceObtainedCheck(obj.LocateMyFSM("Control"), "Has Flea?", info);
-                AddGiveEffectToFsm(obj.FindChild("Flea Rescue").LocateMyFSM("Control"), info);
                 return;
             default:
                 throw new NotSupportedException();

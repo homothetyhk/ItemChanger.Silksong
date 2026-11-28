@@ -1,6 +1,7 @@
 ﻿using ItemChanger.Containers;
 using ItemChanger.Costs;
 using ItemChanger.Enums;
+using ItemChanger.Extensions;
 using ItemChanger.Items;
 using ItemChanger.Locations;
 using ItemChanger.Placements;
