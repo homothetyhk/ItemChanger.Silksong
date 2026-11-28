@@ -45,12 +45,76 @@ internal static partial class BaseLocationList
         Tags = [new RemoveComponentTag<TestGameObjectActivator> { SceneName = SceneNames.Bone_East_18b, ObjectName = "ant_item_string" }]
     };
 
+
+    public static Location Mossberry__Bone_Bottom_Above_Bonegrave => new AspidCollectorLocation
+    {
+        Name = LocationNames.Mossberry__Bone_Bottom_Above_Bonegrave,
+        SceneName = SceneNames.Bonegrave,
+        ObjectName = "Aspid Collector (4)",
+        // Instant because this can drop over water.
+        Tags = [new ShinyControlTag { Info = new() { ShinyType = ShinyContainer.ShinyType.Instant } }]
+    };
+
+    public static Location Mossberry__Bone_Bottom_Above_Town => new DualLocation
+    {
+        Name = LocationNames.Mossberry__Bone_Bottom_Above_Town,
+        Test = new PDBool(nameof(PlayerData.blackThreadWorld)),  // Moves to a different room in Act 3
+        FalseLocation = new AspidCollectorLocation
+        {
+            Name = LocationNames.Mossberry__Bone_Bottom_Above_Town,
+            SceneName = SceneNames.Bonetown,
+            ObjectName = "Black Thread States/Normal World/Aspid Collector (3)"
+        },
+        TrueLocation = new AspidCollectorLocation
+        {
+            Name = LocationNames.Mossberry__Bone_Bottom_Above_Town,
+            SceneName = SceneNames.Bone_01b,
+            ObjectName = "Black Thread States Thread Only Variant/Black Thread World/Aspid Collector (3)"
+        }
+    };
+
+    public static Location Mossberry__Bone_Bottom_Moss_Druid => new AspidCollectorLocation
+    {
+        Name = LocationNames.Mossberry__Bone_Bottom_Moss_Druid,
+        SceneName = SceneNames.Bone_05b,
+        ObjectName = "Aspid Collector (5)"
+    };
+
+    public static Location Mossberry__Memorium => new MossberryLocation
+    {
+        Name = LocationNames.Mossberry__Memorium,
+        SceneName = SceneNames.Arborium_04,
+        ObjectName = "moss_berry_vine (1)/moss_berry_fruit",
+        Tags = [SmallFleaPrefabs]
+    };
+
+    public static Location Mossberry__Moss_Grotto_Northeast => new MossberryLocation
+    {
+        Name = LocationNames.Mossberry__Moss_Grotto_Northeast,
+        SceneName = SceneNames.Tut_01b,
+        ObjectName = "moss_berry_vine/moss_berry_fruit"
+    };
+
+    public static Location Mossberry__Moss_Grotto_West => new MossberryLocation
+    {
+        Name = LocationNames.Mossberry__Moss_Grotto_West,
+        SceneName = SceneNames.Tut_02,
+        ObjectName = "moss_berry_vine/moss_berry_fruit"
+    };
+
     public static Location Mossberry_Stew => new MossDruidStewLocation
     {
         SceneName = SceneNames.Mosstown_02c,
         Name = LocationNames.Mossberry_Stew,
         FlingType = Enums.FlingType.DirectDeposit,
         PreviewIndex = 0,
+    };
+
+    public static Location Mossberry__Weavenest_Atla => new MossberryLocation
+    {
+        Name = LocationNames.Mossberry__Weavenest_Atla,
+        SceneName = SceneNames.Weave_03,
+        ObjectName = "moss_berry_vine/moss_berry_fruit"
     };
 
     public static Location Twisted_Bud => new ObjectLocation
