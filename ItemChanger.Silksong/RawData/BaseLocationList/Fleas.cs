@@ -2,6 +2,7 @@
 using ItemChanger.Enums;
 using ItemChanger.Locations;
 using ItemChanger.Silksong.Containers;
+using ItemChanger.Silksong.Locations;
 using ItemChanger.Silksong.Serialization;
 using ItemChanger.Silksong.Tags;
 using ItemChanger.Tags;
@@ -81,13 +82,12 @@ internal static partial class BaseLocationList
         elevation: BARREL_ELEVATION
         );
 
-    public static Location Flea__crawl_06 => CreateFleaLocation(
-        LocationNames.Flea__Wormways_Aknid,
-        SceneNames.Crawl_06,
-        "Aspid Collector (3)",
-        FleaContainerType.Aspid,
-        replaceable: false
-        );
+    public static Location Flea__crawl_06 => new AspidCollectorLocation
+    {
+        Name = LocationNames.Flea__Wormways_Aknid,
+        SceneName = SceneNames.Crawl_06,
+        ObjectName = "Aspid Collector (3)"
+    }; 
 
     public static Location Flea__belltown_04 => CreateFleaLocation(
         LocationNames.Flea__Bellhart_Upper,

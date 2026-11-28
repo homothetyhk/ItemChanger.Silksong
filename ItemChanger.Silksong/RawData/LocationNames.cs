@@ -348,8 +348,8 @@ public static class LocationNames
     public const string Mossberry__Bone_Bottom_Above_Town = "Mossberry-Bone_Bottom_Above_Town";
     public const string Mossberry__Bone_Bottom_Moss_Druid = "Mossberry-Bone_Bottom_Moss_Druid";
     public const string Mossberry__Memorium = "Mossberry-Memorium";
-    public const string Mossberry__Moss_Grotto_East = "Mossberry-Moss_Grotto_East";
-    public const string Mossberry__Moss_Grotto_Northwest = "Mossberry-Moss_Grotto_Northwest";
+    public const string Mossberry__Moss_Grotto_Northeast = "Mossberry-Moss_Grotto_Northeast";
+    public const string Mossberry__Moss_Grotto_West = "Mossberry-Moss_Grotto_West";
     public const string Mossberry__Weavenest_Atla = "Mossberry-Weavenest_Atla";
 
     // pollip bulbs
