@@ -1,11 +1,8 @@
 ﻿using ItemChanger.Items;
-using ItemChanger.Serialization;
 using ItemChanger.Silksong.Assets;
 using ItemChanger.Silksong.Serialization;
 using ItemChanger.Silksong.UIDefs;
 using ItemChanger.Silksong.UIDefs.BigUIDefs;
-using ItemChanger.Tags;
-using UnityEngine.UI;
 
 namespace ItemChanger.Silksong.Items;
 
@@ -22,9 +19,16 @@ public class ItemChangerSavedItem : Item
     /// An additional bool not handled by the SavedItem. Used by silk skills, where the bool is set by a separate fsm.
     /// </summary>
     public string? PlayerDataBoolName { get; init; }
+    /// <summary>
+    /// Gets a value indicating whether the item was given by a tag.
+    /// </summary>
+    public bool GivenByTag { get; init; }
 
     public override void GiveImmediate(GiveInfo info)
     {
+        if (GivenByTag)
+            return;
+
         if (PlayerDataBoolName != null) PlayerData.instance.SetBool(PlayerDataBoolName, true);
         Item.Get();
         // For upgraded crests, Get() already auto-equips the upgrade, but we still need to tell
@@ -48,6 +52,7 @@ public class ItemChangerSavedItem : Item
     /// <param name="id">The UObject name of the SavedItem.</param>
     /// <param name="type">The type of SavedItem.</param>
     /// <param name="playerDataBoolName">A supplementary PlayerData bool, used by some items.</param>
+    /// <param name="givenByTag">Make GiveImmediate() do nothing because a tag gives this item instead.</param>
     /// <param name="customUIDef">Function used to generate the UIDef. The default UIDef will
     /// be passed as the argument.</param>
     public static ItemChangerSavedItem Create(
@@ -55,12 +60,13 @@ public class ItemChangerSavedItem : Item
         string id,
         BaseGameSavedItem.ItemType type,
         string? playerDataBoolName = null,
+        bool givenByTag = false,
         Func<UIDef, UIDef>? customUIDef = null)
     {
         BaseGameSavedItem item = new() { Id = id, Type = type };
         UIDef orig = new SavedItemUIDef { Item = item };
         UIDef uiDef = customUIDef?.Invoke(orig) ?? orig;
-        return new() { Name = name, Item = item, PlayerDataBoolName = playerDataBoolName, UIDef = uiDef };
+        return new() { Name = name, Item = item, PlayerDataBoolName = playerDataBoolName, GivenByTag = givenByTag, UIDef = uiDef };
     }
 
     public static ItemChangerSavedItem CreateCrest(string name, string id, string nameKey, AssetCache.GameObjectKey? prefabKey = null)
