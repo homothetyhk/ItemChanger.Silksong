@@ -90,16 +90,15 @@ internal static partial class BaseLocationList
         Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny }]
     };
 
-    // TODO: Handle Curvesickle/Curveclaw progression.
-    //public static Location Curvesickle => new ObjectLocation
-    //{
-    //    Name = LocationNames.Curvesickle,
-    //    SceneName = SceneNames.Bone_East_22,
-    //    ObjectName = "Collectable Item Pickup",
-    //    FlingType = Enums.FlingType.Everywhere,
-    //    Correction = default,
-    //    Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny }]
-    //};
+    public static Location Curvesickle => new CurvesickleLocation
+    {
+        Name = LocationNames.Curvesickle,
+        SceneName = SceneNames.Bone_East_22,
+        ObjectName = "Collectable Item Pickup",
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = new(0, -1.5f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny }]
+    };
 
     private static Location DeadBugsPurseOrShellSatchel(string locationName, string objectName, string fieldName) => new ObjectLocation()
     {
