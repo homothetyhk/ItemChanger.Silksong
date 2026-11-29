@@ -26,6 +26,11 @@ public class DelayedShinyLocation : ObjectLocation
     public bool Managed { get; init; } = false;
 
     /// <summary>
+    /// If set, wait up to X frames after scene load for the target object to exist.
+    /// </summary>
+    public int WaitFrames { get; init; } = 0;
+
+    /// <summary>
     /// Do not invoke directly unless this is a Managed location.
     /// </summary>
     public void ApplyEdits(GameObject target, Container container, ContainerInfo info)
@@ -42,9 +47,26 @@ public class DelayedShinyLocation : ObjectLocation
         if (!Managed)
         {
             GetContainer(scene, out Container container, out ContainerInfo info);
-            GameObject? target = scene.FindGameObject(ObjectName);
-            if (target != null)
+
+            bool DoApplyEdits()
+            {
+                GameObject? target = scene.FindGameObject(ObjectName);
+                if (target == null) return false;
+
                 ApplyEdits(target, container, info);
+                return true;
+            }
+
+            if (DoApplyEdits())
+                return;
+            else if (WaitFrames > 0)
+            {
+                GameObject waiter = scene.NewGameObject();
+                waiter.name = $"{Name}-Waiter";
+                FrameWaiter component = waiter.AddComponent<FrameWaiter>();
+                component.Fn = DoApplyEdits;
+                component.Frames = WaitFrames;
+            }
             else
                 SilksongHost.Instance.Logger.LogWarn($"Could not find '{ObjectName}' in '{scene.name}'.");
         }
@@ -99,5 +121,17 @@ file class ReplaceContainerWhenActive : MonoBehaviour
         }
         else
             location.ReplaceWithContainer(gameObject.scene, container, info);
+    }
+}
+
+file class FrameWaiter : MonoBehaviour
+{
+    public Func<bool> Fn = () => false;
+    public int Frames = 1;
+
+    private void Update()
+    {
+        if (Fn() || --Frames <= 0)
+            UObject.Destroy(gameObject);
     }
 }
