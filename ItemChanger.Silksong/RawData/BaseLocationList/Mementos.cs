@@ -1,16 +1,44 @@
 using Benchwarp.Data;
 using ItemChanger.Locations;
+using ItemChanger.Serialization;
+using ItemChanger.Silksong.Containers;
 using ItemChanger.Silksong.Locations;
 using ItemChanger.Silksong.Serialization;
+using ItemChanger.Tags;
 
 namespace ItemChanger.Silksong.RawData;
 
 internal static partial class BaseLocationList
 {
-    public static Location Hunter_s_Memento => new DualLocation()
+    public static Location Grey_Memento => new DualLocation
     {
-        SceneName = SceneNames.Halfway_01,
+        Name = LocationNames.Grey_Memento,
+        SceneName = SceneNames.Coral_39,
+        Test = new PDBool(nameof(PlayerData.defeatedGreyWarrior)),
+        FalseLocation = new DelayedShinyLocation
+        {
+            Name = LocationNames.Grey_Memento,
+            SceneName = SceneNames.Coral_39,
+            ObjectName = "Coral Warrior Grey/Corpse Coral Warrior Grey(Clone)/Collectable Item Pickup",
+            Correction = default,
+            GiveEarly = new BoxedBool { Value = false },
+            WaitFrames = 3,  // Corpse doesn't immediately spawn.
+            Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, Force = true }]
+        },
+        TrueLocation = new ObjectLocation
+        {
+            Name = LocationNames.Grey_Memento,
+            SceneName = SceneNames.Coral_39,
+            ObjectName = "Collectable Item Pickup",
+            Correction = default,
+            Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, Force = true }]
+        }
+    };
+
+    public static Location Hunter_s_Memento => new DualLocation
+    {
         Name = LocationNames.Hunter_s_Memento,
+        SceneName = SceneNames.Halfway_01,
         Test = new PDBool(nameof(PlayerData.nuuMementoAwarded)),
         TrueLocation = new CoordinateLocation()
         {
