@@ -671,10 +671,10 @@ public static class LocationNames
     public const string Memory_Locket__Wormways = "Memory_Locket-Wormways";
 
     // craftmetal locations (8 total)
-    // public const string Craftmetal__Pebb = "Craftmetal-Pebb";
     public const string Craftmetal__Blasted_Steps = "Craftmetal-Blasted_Steps";
     public const string Craftmetal__Deep_Docks = "Craftmetal-Deep_Docks";
-    public const string Craftmetal__Jubilana = "Craftmetal-Jubilana";
+    // public const string Craftmetal__Jubilana = "Craftmetal-Jubilana";  // Shop
+    // public const string Craftmetal__Pebb = "Craftmetal-Pebb";  // Shop
     public const string Craftmetal__Putrified_Ducts = "Craftmetal-Putrified_Ducts";
     public const string Craftmetal__The_Marrow = "Craftmetal-The_Marrow";
     public const string Craftmetal__Underworks = "Craftmetal-Underworks";
