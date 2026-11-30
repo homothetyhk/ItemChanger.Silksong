@@ -12,6 +12,42 @@ namespace ItemChanger.Silksong.RawData;
 
 internal static partial class BaseLocationList
 {
+    private const string CROWN_FRAGMENT_PATH = "Boss Scene/Skull King/Corpse Skull King SkullFragment(Clone)/Chunks/Chunk/Collectable Item Pickup";
+    private const string CROWN_FRAGMENT_FALLBACK_PATH = "Boss Scene/Corpse/Chunk/Collectable Item Pickup";
+
+    public static Location Crown_Fragment => new DualLocation
+    {
+        Name = LocationNames.Crown_Fragment,
+        SceneName = SceneNames.Bone_15,
+        Test = new PDBool(nameof(PlayerData.skullKingDefeated)),
+        FalseLocation = new CrownFragmentLocation
+        {
+            Name = LocationNames.Crown_Fragment,
+            SceneName = SceneNames.Bone_15,
+            ObjectName = CROWN_FRAGMENT_PATH,
+            Correction = default,
+            GiveEarly = new BoxedBool { Value = true },
+            WaitFrames = 3,  // Wait for corpse spawn.
+            Tags = [
+                new RemoveComponentTag<DeactivateIfPlayerdataTrue>() { SceneName = SceneNames.Bone_15, ObjectName = CROWN_FRAGMENT_PATH },
+                new ActivateObjectTag { SceneName = SceneNames.Bone_15, ObjectName = CROWN_FRAGMENT_PATH }
+            ]
+        },
+        TrueLocation = new ObjectLocation
+        {
+            Name = LocationNames.Crown_Fragment,
+            SceneName = SceneNames.Bone_15,
+            ObjectName = CROWN_FRAGMENT_FALLBACK_PATH,
+            Correction = default,
+            Tags =
+            [
+                new OriginalContainerTag { ContainerType = ContainerNames.Shiny, Force = true },
+                new RemoveComponentTag<DeactivateIfPlayerdataTrue>() { SceneName = SceneNames.Bone_15, ObjectName = CROWN_FRAGMENT_FALLBACK_PATH },
+                new ActivateObjectTag { SceneName = SceneNames.Bone_15, ObjectName = CROWN_FRAGMENT_FALLBACK_PATH }
+            ]
+        }
+    };
+
     public static Location Crustnut => new ObjectLocation
     {
         Name = LocationNames.Crustnut,

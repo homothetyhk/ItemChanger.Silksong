@@ -9,6 +9,9 @@ public static class EnumValueProviders
     public static IValueProvider<FleatopiaState> FleatopiaStateProvider =>
         new FleatopiaStateProvider();
 
+    public static IValueProvider<MoorwingState> MoorwingStateProvider =>
+        new MoorwingStateProvider();
+
     public static IValueProvider<SlabBattleState> SlabBattleStateProvider =>
         new SlabBattleStateProvider();
 
