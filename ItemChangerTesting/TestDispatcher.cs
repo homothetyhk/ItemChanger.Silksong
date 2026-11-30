@@ -24,6 +24,7 @@ internal static class TestDispatcher
 
     private static IEnumerator StartAfterSQ(Test t)
     {
+        yield return UIManager.instance.HideCurrentMenu();
         yield return GameManager.instance.ReturnToMainMenu(true, forceMainMenu: true);
         yield return new WaitWhile(() =>
         {
