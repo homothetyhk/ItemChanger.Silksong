@@ -284,7 +284,8 @@ public static class LocationNames
     public const string Beast_Shard__Moorwing = "Beast_Shard-Moorwing";  // Greymoor (Act 2/3, if not defeated prior)
     public const string Beast_Shard__Rhinogrund_Memorium = "Beast_Shard-Rhinogrund_Memorium";  // Memorium
     public const string Beast_Shard__Rhinogrund_Pilgrims_Rest = "Beast_Shard-Rhinogrund_Pilgrims_Rest";  // Pilgrim's Rest (Act 1/2, requires Cling Grip)
-    public const string Beast_Shard__Skull_Tyrant = "Beast_Shard-Skull_Tyrant";  // The Marrow (Act 3, if not defeated prior)
+    // The Beast Shard is only collectable if you didn't get the Crown Fragment in Act 1/2, but it's in the same exact place, so we merge the two.
+    // public const string Beast_Shard__Skull_Tyrant = "Beast_Shard-Skull_Tyrant";
     public const string Beast_Shard__Sprintmaster_Race_2 = "Beast_Shard-Sprintmaster_Race_2";  // Fastest in Pharloom quest reward
 
     // pristine cores - 2 total
@@ -685,6 +686,7 @@ public static class LocationNames
 
     // tradables and deliverables
     public const string Broodmother_s_Eye = "Broodmother's_Eye";
+    public const string Crown_Fragment = "Crown_Fragment";
     public const string Crustnut = "Crustnut";
     public const string Flintgem_Central = "Flintgem_Central";
     public const string Flintgem_East = "Flintgem_East";
