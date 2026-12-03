@@ -62,7 +62,7 @@
       <HintPath>$(SilksongPluginsFolder)/silksong_modding-SilksongPrepatcher/PrepatcherPlugin.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <PackageReference Include="ItemChanger.Core" Version="0.11.0" />
+    <PackageReference Include="ItemChanger.Core" Version="0.12.0" />
   </ItemGroup>
 
   <ItemGroup>
