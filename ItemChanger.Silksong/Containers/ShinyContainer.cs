@@ -10,6 +10,7 @@ using ItemChanger.Silksong.Tags;
 using Silksong.UnityHelper.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
+using UnityHelpers = Silksong.UnityHelper.Extensions.UnityExtensions;
 
 namespace ItemChanger.Silksong.Containers;
 
@@ -42,6 +43,35 @@ public class ShinyContainer : Container
         /// </summary>
         AllowHazardFloat = 1 << 1,
 
+        Default = 0,
+    }
+
+    [Flags]
+    public enum RemoveShinyEventFlags
+    {
+        /// <summary>
+        /// Indicates that the item was picked up.
+        /// </summary>
+        OnPickedUp = 1 << 0,
+        /// <summary>
+        /// Clear the 'OnPickup' UnityEvent on the pickup.
+        /// </summary>
+        OnPickup = 1 << 1,
+        /// <summary>
+        /// Clear the 'OnPickupEnd' UnityEvent on the pickup.
+        /// </summary>
+        OnPickupEnd = 1 << 2,
+        /// <summary>
+        /// Clear the 'OnPreviouslyPickedUp' UnityEvent on the pickup.
+        /// </summary>
+        OnPreviouslyPickedUp = 1 << 3,
+        /// <summary>
+        /// Clear all UnityEvents on the pickup.
+        /// </summary>
+        All = 0xfffffff,
+        /// <summary>
+        /// Don't modify the UnityEvents on the pickup.
+        /// </summary>
         Default = 0,
     }
 
@@ -87,6 +117,7 @@ public class ShinyContainer : Container
     {
         public ShinyType ShinyType { get; init; } = ShinyType.Normal;
         public ShinyControlFlags ShinyControlFlags { get; init; } = ShinyControlFlags.Default;
+        public RemoveShinyEventFlags RemoveShinyEventFlags { get; init; } = RemoveShinyEventFlags.Default;
         public ShinyFling ShinyFling { get; init; } = ShinyFling.KeepExisting;
     }
 
@@ -148,6 +179,16 @@ public class ShinyContainer : Container
         {
             AllowHazardFloat(obj);
         }
+
+        RemoveShinyEventFlags removeFlags = shinyInfo.RemoveShinyEventFlags;
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPickedUp))
+            shiny.OnPickedUp.RemovePersistentListeners();
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPickup))
+            shiny.OnPickup.RemovePersistentListeners();
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPickupEnd))
+            shiny.OnPickupEnd.RemovePersistentListeners();
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPreviouslyPickedUp))
+            shiny.OnPreviouslyPickedUp.RemovePersistentListeners();
 
         ShinyFling fling = shinyInfo.ShinyFling;
         if (fling != ShinyFling.KeepExistingNoRigidbody)
@@ -222,13 +263,22 @@ public class ShinyContainer : Container
             }
         }
 
+        bool foundColors = false;
+        Color newSpriteColor = Color.white;
+        Color newWaveColor = Color.white;
         foreach (Item icItem in info.GiveInfo.Items)
         {
             foreach (ShinyModifierTag tag in icItem.GetTags<ShinyModifierTag>())
             {
-                tag.ModifyShinyContainer(placement, icItem, obj);
+                tag.ModifyShinyContainer(placement, icItem, shiny);
+                if (!foundColors && tag.GetAlternateColors(out newSpriteColor, out newWaveColor))
+                    foundColors = true;
             }
         }
+
+        // Always set colors in order to unset prior modifications.
+        shiny.GetComponent<SpriteRenderer>().color = newSpriteColor;
+        UnityHelpers.FindChild(obj, "White Wave")!.GetComponent<SpriteRenderer>().color = newWaveColor;
     }
 
     public static void Spawn(ContainerInfo info, Item item, Transform itemParent, bool fling)

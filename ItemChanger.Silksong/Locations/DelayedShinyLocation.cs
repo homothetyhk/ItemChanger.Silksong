@@ -4,6 +4,7 @@ using ItemChanger.Locations;
 using ItemChanger.Serialization;
 using ItemChanger.Silksong.Containers;
 using ItemChanger.Silksong.Extensions;
+using ItemChanger.Silksong.Tags;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -90,10 +91,14 @@ file class ReplaceContainerWhenActive : MonoBehaviour
             return;
 
         if (giveEarly && DelayedShinyLocation.MaybeFlingItems(transform.position, container, info))
+        {
+            foreach (var tag in location.Placement?.GetPlacementAndLocationTags().OfType<IActionOnDirectFlingTag>() ?? [])
+                tag.OnDirectFling();
             Destroy(gameObject);
-        // We never spawn chests on delay so it doesn't make sense to materialize them later.  Force chests into shinies.
+        }
         else if (container.Name == ContainerNames.Shiny || container.Name == ContainerNames.Chest)
         {
+            // We never spawn chests on delay so it doesn't make sense to materialize them later.  Force chests into shinies.
             container.ModifyContainerInPlace(gameObject, info);
             Destroy(this);
         }

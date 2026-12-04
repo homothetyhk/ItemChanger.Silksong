@@ -1,7 +1,6 @@
 ﻿using ItemChanger.Extensions;
 using ItemChanger.Locations;
 using ItemChanger.Silksong.Components;
-using ItemChanger.Silksong.Locations;
 using ItemChanger.Tags;
 using ItemChanger.Tags.Constraints;
 using UnityEngine.SceneManagement;
@@ -29,11 +28,12 @@ public class DeactivateObjectTag : Tag
 
     private void DoDeactivate(Scene scene)
     {
-        GameObject? go = scene.FindGameObject(ObjectName);
-        if (go == null)
+        if (!ShouldDeactivate(_location))
             return;
 
-        if (ShouldDeactivate(_location))
+        // We assume if there are multiple identically pathed objects, we want to deactivate all of them.
+        // This comes up at least once for the Encrusted_Heart location, which has multiple identical Heartbeat Audio objects to disable.
+        foreach (GameObject go in scene.FindGameObjects(ObjectName))
             go.AddComponent<Deactivator>();
     }
 }
