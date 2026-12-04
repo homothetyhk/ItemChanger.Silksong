@@ -15,6 +15,14 @@
     "SceneName": "Library_01",
     "ObjPath": "Flea Rescue CitadelCage"
   },
+  "HEARTBEAT_AUDIO": {
+    "SceneName": "Coral_Tower_01",
+    "ObjPath": "Memory Group/after/Collectable Item Pickup Heart/Item Display Folder/Heartbeat Audio"
+  },
+  "POLLEN_HEART_PARTICLES": {
+    "SceneName": "Shellwood_11b",
+    "ObjPath": "memory_font/Completed/Collectable Item Pickup/Item Display Folder/Pt Pollen"
+  },
   "CHEST_CITADEL": {
     "SceneName": "Hang_06_bank",
     "ObjPath": "Thief Scene Control/Thieves Not Here/Chest"
