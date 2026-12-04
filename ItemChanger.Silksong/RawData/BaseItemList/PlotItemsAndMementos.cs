@@ -1,6 +1,8 @@
 ﻿using ItemChanger.Items;
 using ItemChanger.Silksong.Items;
 using ItemChanger.Silksong.Serialization;
+using ItemChanger.Silksong.Tags.SpecialItemTags;
+using ItemChanger.Silksong.UIDefs.BigUIDefs;
 
 namespace ItemChanger.Silksong.RawData;
 
@@ -30,11 +32,15 @@ internal static partial class BaseItemList
     public static Item Conjoined_Heart => ItemChangerSavedItem.Create(
         name: ItemNames.Conjoined_Heart,
         id: "Clover Heart",
-        type: BaseGameSavedItem.ItemType.CollectableItem);
+        type: BaseGameSavedItem.ItemType.CollectableItem,
+        customUIDef: uidef => new HeartUIDef { Fallback = uidef, HeartType = "CLOVER" })
+        .WithTag<ItemChangerSavedItem, HeartbeatTag>();
     public static Item Encrusted_Heart => ItemChangerSavedItem.Create(
         name: ItemNames.Encrusted_Heart,
         id: "Coral Heart",
-        type: BaseGameSavedItem.ItemType.CollectableItem);
+        type: BaseGameSavedItem.ItemType.CollectableItem,
+        customUIDef: uidef => new HeartUIDef { Fallback = uidef, HeartType = "CORAL" })
+        .WithTag<ItemChangerSavedItem, HeartbeatTag>();
     public static Item Everbloom => ItemChangerSavedItem.Create(
         name: ItemNames.Everbloom,
         id: "White Flower",
@@ -46,7 +52,9 @@ internal static partial class BaseItemList
     public static Item Hunter_s_Heart => ItemChangerSavedItem.Create(
         name: ItemNames.Hunter_s_Heart,
         id: "Hunter Heart",
-        type: BaseGameSavedItem.ItemType.CollectableItem);
+        type: BaseGameSavedItem.ItemType.CollectableItem,
+        customUIDef: uidef => new HeartUIDef { Fallback = uidef, HeartType = "HUNTER" })
+        .WithTag<ItemChangerSavedItem, HeartbeatTag>();
     public static Item Maiden_s_Soul => ItemChangerSavedItem.Create(
         name: ItemNames.Maiden_s_Soul,
         id: "Snare Soul Churchkeeper",
@@ -54,7 +62,9 @@ internal static partial class BaseItemList
     public static Item Pollen_Heart => ItemChangerSavedItem.Create(
         name: ItemNames.Pollen_Heart,
         id: "Flower Heart",
-        type: BaseGameSavedItem.ItemType.CollectableItem);
+        type: BaseGameSavedItem.ItemType.CollectableItem,
+        customUIDef: uidef => new HeartUIDef { Fallback = uidef, HeartType = "FLOWER" })
+        .WithTag<ItemChangerSavedItem, PollenHeartTag>();
     public static Item Seeker_s_Soul => ItemChangerSavedItem.Create(
         name: ItemNames.Seeker_s_Soul,
         id: "Snare Soul Swamp Bug",
