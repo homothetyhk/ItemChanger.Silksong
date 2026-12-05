@@ -89,7 +89,7 @@ public static class LocationNames
     public const string Cogfly = "Cogfly";
       //public const string Cogwork_Wheel = "Cogwork_Wheel";
     public const string Conchcutter = "Conchcutter";
-    public const string Curveclaw__Mottled_Skarr_Dead = "Curveclaw-Mottled_Skarr_Dead";
+    public const string Curveclaw = "Curveclaw";
     public const string Curvesickle = "Curvesickle";
     public const string Delver_s_Drill = "Delver's_Drill";
     public const string Flea_Brew = "Flea_Brew";
@@ -121,7 +121,6 @@ public static class LocationNames
     public const string Druid_s_Eye = "Druid's_Eye";
     public const string Druid_s_Eyes = "Druid's_Eyes";
     public const string Egg_of_Flealia = "Egg_of_Flealia";
-      //public const string Fractured_Mask = "Fractured_Mask";
     public const string Injector_Band = "Injector_Band";
     public const string Longclaw = "Longclaw";
       //public const string Magma_Bell = "Magma_Bell";
@@ -153,7 +152,7 @@ public static class LocationNames
     public const string Silkspeed_Anklets = "Silkspeed_Anklets";
       //public const string Spider_Strings = "Spider_Strings";
       //public const string Thief_s_Mark = "Thief's_Mark";
-    public const string Weighted_Belt__Mort_Dead = "Weighted_Belt-Mort_Dead";
+    public const string Weighted_Belt = "Weighted_Belt";
 
     // silk hearts
     public const string Silk_Heart__Bell_Beast = "Silk_Heart-Bell_Beast";
@@ -285,7 +284,8 @@ public static class LocationNames
     public const string Beast_Shard__Moorwing = "Beast_Shard-Moorwing";  // Greymoor (Act 2/3, if not defeated prior)
     public const string Beast_Shard__Rhinogrund_Memorium = "Beast_Shard-Rhinogrund_Memorium";  // Memorium
     public const string Beast_Shard__Rhinogrund_Pilgrims_Rest = "Beast_Shard-Rhinogrund_Pilgrims_Rest";  // Pilgrim's Rest (Act 1/2, requires Cling Grip)
-    public const string Beast_Shard__Skull_Tyrant = "Beast_Shard-Skull_Tyrant";  // The Marrow (Act 3, if not defeated prior)
+    // The Beast Shard is only collectable if you didn't get the Crown Fragment in Act 1/2, but it's in the same exact place, so we merge the two.
+    // public const string Beast_Shard__Skull_Tyrant = "Beast_Shard-Skull_Tyrant";
     public const string Beast_Shard__Sprintmaster_Race_2 = "Beast_Shard-Sprintmaster_Race_2";  // Fastest in Pharloom quest reward
 
     // pristine cores - 2 total
@@ -437,7 +437,7 @@ public static class LocationNames
     public const string Frayed_Rosary__Greymoor_West_Craw_Lake = "Frayed_Rosary-Greymoor_West_Craw_Lake";
     public const string Frayed_Rosary__High_Halls = "Frayed_Rosary-High_Halls";
     public const string Frayed_Rosary__Moss_Grotto_Above_Start = "Frayed_Rosary-Moss_Grotto_Above_Start";
-    public const string Frayed_Rosary__Moss_Grotto_Silkspear = "Frayed_Rosary-Moss_Grotto_Silkspear";
+    public const string Frayed_Rosary__Mosshome = "Frayed_Rosary-Mosshome";
     public const string Frayed_Rosary__Putrified_Ducts = "Frayed_Rosary-Putrified_Ducts";
     public const string Frayed_Rosary__Shellwood = "Frayed_Rosary-Shellwood";
     public const string Frayed_Rosary__Sinners_Road = "Frayed_Rosary-Sinners_Road";
@@ -656,7 +656,7 @@ public static class LocationNames
     public const string Memory_Locket__Bilewater_Cocoon_Corpse = "Memory_Locket-Bilewater_Cocoon_Corpse";
     public const string Memory_Locket__Bilewater_Hidden_Room_West_Bench = "Memory_Locket-Bilewater_Hidden_Room_West_Bench";
     public const string Memory_Locket__Blasted_Steps = "Memory_Locket-Blasted_Steps";
-    public const string Memory_Locket__Coral_Chambers = "Memory_Locket-Coral_Chambers";
+    public const string Memory_Locket__Choral_Chambers = "Memory_Locket-Choral_Chambers";
     public const string Memory_Locket__Deep_Docks = "Memory_Locket-Deep_Docks";
     public const string Memory_Locket__Far_Fields_Secret = "Memory_Locket-Far_Fields_Secret";
     public const string Memory_Locket__Greymoor_HH = "Memory_Locket-Greymoor_HH";
@@ -686,6 +686,7 @@ public static class LocationNames
 
     // tradables and deliverables
     public const string Broodmother_s_Eye = "Broodmother's_Eye";
+    public const string Crown_Fragment = "Crown_Fragment";
     public const string Crustnut = "Crustnut";
     public const string Flintgem_Central = "Flintgem_Central";
     public const string Flintgem_East = "Flintgem_East";
