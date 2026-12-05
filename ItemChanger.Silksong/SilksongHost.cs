@@ -47,6 +47,7 @@ public partial class SilksongHost : ItemChangerHost
         new ReusableAbyssEscapeModule(),
         new SecondSentinelRequireQuestModule(),
         new SkipEndDialogueAnimModule(),
+        new Tk2dAnimationAcceleratorModule(),
         new UIProxyControlBlockerModule(),
         new YNBoxDamageControlModule(),
     ];
