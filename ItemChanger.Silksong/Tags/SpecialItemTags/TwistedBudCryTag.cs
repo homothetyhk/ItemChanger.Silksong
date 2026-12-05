@@ -1,25 +1,22 @@
 ﻿using ItemChanger.Items;
 using ItemChanger.Placements;
 using ItemChanger.Silksong.Assets;
+using ItemChanger.Tags.Constraints;
 using Silksong.UnityHelper.Extensions;
 using UnityEngine;
 
 namespace ItemChanger.Silksong.Tags.SpecialItemTags;
 
+[ItemTag]
 public class TwistedBudCryTag : ShinyModifierTag
 {
-    public override void ModifyShinyContainer(Placement placement, Item item, GameObject shiny)
+    public override void ModifyShinyContainer(Placement placement, Item item, CollectableItemPickup shiny)
     {
-        var audioObj = GameObjectKeys.TWISTED_BUD_AUDIO().InstantiateInCurrentScene();
+        GameObject audioObj = CloneDisplayEffect(GameObjectKeys.TWISTED_BUD_AUDIO().GetPrefab(), shiny);
         audioObj.SetActive(false);
-
-        audioObj.transform.SetParent(shiny.transform);
-        audioObj.transform.localPosition = Vector3.zero;
-        audioObj.transform.localScale = Vector3.one;
 
         audioObj.RemoveComponents<PlayMakerFixedUpdate>();
         audioObj.RemoveComponents<PlayMakerFSM>();
-
         // The FSM is designed for two disjoint 'close' and 'far' regions, but we want an instant shift.
         // It's easier to code our intent directly than to try and frankenstein the FSM.
         audioObj.AddComponent<TwistedBudAudioController>().Item = item;
