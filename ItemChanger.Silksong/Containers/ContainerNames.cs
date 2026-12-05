@@ -3,6 +3,7 @@
     public static class ContainerNames
     {
         public const string Shiny = nameof(Shiny);
+        public const string SilkHeart = nameof(SilkHeart);
         public const string Chest = nameof(Chest);
         public const string Flea = nameof(Flea);
         public const string Tablet = nameof(Tablet);
