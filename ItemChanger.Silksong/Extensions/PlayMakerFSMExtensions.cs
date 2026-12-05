@@ -1,8 +1,10 @@
-﻿using HutongGames.PlayMaker;
+using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
 using ItemChanger.Silksong.Components;
+using ItemChanger.Silksong.Modules;
 using ItemChanger.Silksong.Serialization;
 using Silksong.FsmUtil;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ItemChanger.Silksong.Extensions;
 
@@ -63,5 +65,106 @@ public static class PlayMakerFSMExtensions
                 Target = new() { OwnerOption = OwnerDefaultOption.UseOwner },
             });
         }
+
+        public void Hasten(float hastenFactor)
+        {
+            List<FsmStateAction> actions = [];
+            foreach (FsmStateAction action in state.Actions)
+            {
+                if (action.Hasten(hastenFactor, out FsmStateAction? hastenAction))
+                    actions.Add(hastenAction);
+                actions.Add(action);
+            }
+
+            state.Actions = [.. actions];
+        }
+    }
+
+    extension(FsmStateAction action)
+    {
+        /// <summary>
+        /// Increase the speed of the invoking action. This is a best-effort method and may not support all actions; you may need to add more cases.
+        /// </summary>
+        /// <param name="hastenFactor">The speed-up factor to apply.</param>
+        /// <param name="hastenAction">An action that should be inserted before this one for custom behaviour.</param>
+        /// <returns>True if a new `hastenAction` is returned, false otherwise.</returns>
+        public bool Hasten(float hastenFactor, [MaybeNullWhen(false)] out FsmStateAction hastenAction)
+        {
+            hastenAction = default;
+
+            // This list is not comprehensive; new callers should check for missing actions and add them as they need.
+            switch (action)
+            {
+                case AnimatePositionBy typed:
+                    Divide(typed.time);
+                    Multiply(typed.speed);
+                    Divide(typed.delay);
+                    break;
+                case AnimatePositionTo typed:
+                    Divide(typed.time);
+                    Multiply(typed.speed);
+                    Divide(typed.delay);
+                    break;
+                case EaseFsmAction tween:
+                    Divide(tween.time);
+                    Divide(tween.delay);
+                    Multiply(tween.speed);
+                    break;
+                case ScreenFader typed:
+                    Divide(typed.duration);
+                    break;
+                case Tk2dPlayAnimation typed:
+                    hastenAction = new HastenAnimationAction(typed, typed.gameObject, hastenFactor);
+                    break;
+                case Tk2dPlayAnimationWithEvents typed:
+                    hastenAction = new HastenAnimationAction(typed, typed.gameObject, hastenFactor);
+                    break;
+                case Tk2dSpriteTweenColor typed:
+                    Divide(typed.duration);
+                    break;
+                case TransitionToAudioSnapshot typed:
+                    Divide(typed.transitionTime);
+                    break;
+                case Wait typed:
+                    Divide(typed.time);
+                    break;
+            }
+            return hastenAction != default;
+
+            void Multiply(FsmFloat fsmFloat)
+            {
+                if (!fsmFloat.UsesVariable)
+                    fsmFloat.Value *= hastenFactor;
+            }
+            void Divide(FsmFloat fsmFloat)
+            {
+                if (!fsmFloat.UsesVariable)
+                    fsmFloat.Value /= hastenFactor;
+            }
+        }
+    }
+}
+
+file class HastenAnimationAction(FsmStateAction action, FsmOwnerDefault target, float hastenFactor) : FsmStateAction
+{
+    private tk2dSpriteAnimator? _animator;
+
+    public override void OnEnter()
+    {
+        GameObject? obj = target.GetSafe(action);
+        if (obj == null || !obj.TryGetComponent(out _animator))
+            return;
+
+        _animator!.Speed *= hastenFactor;
+        Finish();
+    }
+
+    public override void OnExit()
+    {
+        if (_animator == null)
+            return;
+
+        _animator.Speed /= hastenFactor;
+        _animator = null;
     }
 }
