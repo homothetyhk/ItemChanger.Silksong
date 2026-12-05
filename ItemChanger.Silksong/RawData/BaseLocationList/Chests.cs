@@ -9,17 +9,6 @@ namespace ItemChanger.Silksong.RawData;
 // existing chest locations, including rosary chests, shell shard chests, and item chests.
 internal static partial class BaseLocationList
 {
-    public static Location Craftmetal__Deep_Docks => new ObjectLocation
-    {
-        Name = LocationNames.Craftmetal__Deep_Docks,
-        SceneName = SceneNames.Dock_03,
-        ObjectName = "City Shard Chest",
-        Correction = default,
-    }.WithTag(new OriginalContainerTag
-    {
-        ContainerType = ContainerNames.Chest,
-        Priority = true,
-    });
 
     // 35 shards, unavailable act 3
     public static Location Shell_Shard_Chest__Deep_Docks => new DualLocation
