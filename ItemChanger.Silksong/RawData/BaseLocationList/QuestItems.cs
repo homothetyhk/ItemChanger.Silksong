@@ -53,7 +53,16 @@ internal static partial class BaseLocationList
             Name = LocationNames.Maiden_s_Soul,
         },
     };
-    
+
+    public static Location Seeker_s_Soul => new ObjectLocation
+    {
+        Name = LocationNames.Seeker_s_Soul,
+        SceneName = SceneNames.Shadow_Bilehaven_Room,
+        ObjectName = "Group/Collectable Item Pickup (1)",
+        Correction = new(0, -1.5f),
+        Tags = [new OriginalContainerTag { ContainerType = ContainerNames.Shiny, Force = true }]
+    };
+
     public static Location Steel_Spines => new DualLocation()
     {
         Name = LocationNames.Steel_Spines,
