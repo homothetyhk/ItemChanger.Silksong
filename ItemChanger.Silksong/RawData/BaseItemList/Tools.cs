@@ -1,6 +1,10 @@
 ﻿using ItemChanger.Items;
 using ItemChanger.Silksong.Items;
+using ItemChanger.Silksong.Modules;
 using ItemChanger.Silksong.Serialization;
+using ItemChanger.Silksong.Tags;
+using ItemChanger.Silksong.Tags.SpecialItemTags;
+using ItemChanger.Tags;
 
 namespace ItemChanger.Silksong.RawData;
 
@@ -22,11 +26,18 @@ internal static partial class BaseItemList
     public static Item Curveclaw => ItemChangerSavedItem.Create(
         name: ItemNames.Curveclaw,
         id: "Curve Claws",
-        type: BaseGameSavedItem.ItemType.ToolItem);
+        type: BaseGameSavedItem.ItemType.ToolItem)
+        .WithTag(new RequiredModuleTag<CurveclawProgressionModule>())
+        .WithTag(new ProgressiveItemGroupTag() { GroupID = CurveclawProgressionModule.GROUP_ID });
     public static Item Curvesickle => ItemChangerSavedItem.Create(
         name: ItemNames.Curvesickle,
         id: "Curve Claws Upgraded",
-        type: BaseGameSavedItem.ItemType.ToolItem);
+        type: BaseGameSavedItem.ItemType.ToolItem,
+        // Item granted by the ReplaceCurveclawTag, to preserve tool usages.
+        givenByTag: true)
+        .WithTag(new RequiredModuleTag<CurveclawProgressionModule>())
+        .WithTag(new ProgressiveItemGroupTag() { GroupID = CurveclawProgressionModule.GROUP_ID })
+        .WithTag(new ReplaceCurveclawTag());  // Lock and/or replace Curveclaw manually, since the Ant doesn't do it.
     public static Item Delver_s_Drill => ItemChangerSavedItem.Create(
         name: ItemNames.Delver_s_Drill,
         id: "Screw Attack",
