@@ -5,6 +5,7 @@ using ItemChanger.Silksong.Assets;
 using Newtonsoft.Json.UnityConverters.Math;
 using ItemChanger.Serialization;
 using ItemChanger.Silksong.RawData;
+using ItemChanger.Containers;
 
 namespace ItemChanger.Silksong
 {
@@ -103,10 +104,12 @@ namespace ItemChanger.Silksong
 
         private void DefineContainers()
         {
-            ItemChangerHost.Singleton.ContainerRegistry.DefineContainer(new FleaContainer());
-            ItemChangerHost.Singleton.ContainerRegistry.DefineContainer(new TabletContainer());
-            ItemChangerHost.Singleton.ContainerRegistry.DefineContainer(new WeaverCorpseContainer());
-            ItemChangerHost.Singleton.ContainerRegistry.DefineContainer(new CrawSummonsContainer());
+            ContainerRegistry reg = ItemChangerHost.Singleton.ContainerRegistry;
+            reg.DefineContainer(new CrawSummonsContainer());
+            reg.DefineContainer(new FleaContainer());
+            reg.DefineContainer(new SilkHeartContainer());
+            reg.DefineContainer(new TabletContainer());
+            reg.DefineContainer(new WeaverCorpseContainer());
         }
 
         private void OnDestroy()

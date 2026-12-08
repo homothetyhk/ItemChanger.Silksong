@@ -14,3 +14,5 @@ public class ExtendedContainerInfoTag<T> : Tag
 public class ChestControlTag : ExtendedContainerInfoTag<ChestContainer.ChestControlInfo> { }
 
 public class ShinyControlTag : ExtendedContainerInfoTag<ShinyContainer.ShinyControlInfo> { }
+
+public class SilkHeartControlTag : ExtendedContainerInfoTag<SilkHeartContainer.SilkHeartControlInfo> { }
