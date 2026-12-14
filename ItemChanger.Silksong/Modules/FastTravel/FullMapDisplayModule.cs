@@ -15,7 +15,7 @@ namespace ItemChanger.Silksong.Modules.FastTravel;
 /// Module to display the full map when opening a fast travel map.
 /// </summary>
 [SingletonModule]
-public sealed class FullMapDisplayModule<TLocation> : Module where TLocation : struct, IComparable
+public sealed class FullMapDisplayModule<TLocation> : Module where TLocation : struct, Enum, IComparable
 {
     protected override void DoLoad()
     {

@@ -8,7 +8,7 @@ namespace ItemChanger.Silksong.Modules.FastTravel;
 /// Component to lock fast travel menu button for current station if not unlocked.
 /// Reads the PlayerData bool tied to the original button to determine behavior.
 /// </summary>
-public class LocationLocker<TLocation> : MonoBehaviour where TLocation : struct, IComparable
+public class LocationLocker<TLocation> : MonoBehaviour where TLocation : struct, Enum, IComparable
 {
     private FastTravelMapButtonBase<TLocation> _buttonComponent;
     private FastTravelMapBase<TLocation> _mapComponent;
