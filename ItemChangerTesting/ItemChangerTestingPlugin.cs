@@ -72,7 +72,7 @@ namespace ItemChangerTesting
             testMethods.VisibleSelf = inGame;
 
             screen.Add(saveSlotSelector!);
-            TextInput<string> filter = new("Search", TextModels.ForStrings());
+            TextInput<string> filter = new("Search", TextModels.ForStrings()) { Value = "" };
             screen.Add(filter);
             screen.Add(testFolderSelector!);
             screen.Add(testSelector!);
@@ -83,7 +83,7 @@ namespace ItemChangerTesting
             {
                 var prevSelection = model.Value;
                 var src = Test.GetTests(cfgTestFolder.Value);
-                List<Test> eligible = [.. src.Where(t => FilterMatches(filter.Value, t.GetMetadata().MenuName))];
+                List<Test> eligible = [.. src.Where(t => FilterMatches(filter.Value ?? "", t.GetMetadata().MenuName))];
                 filter.State = eligible.Count == 0 ? ElementState.INVALID : ElementState.DEFAULT;
                 if (eligible.Count == 0) eligible = [.. src];
 
