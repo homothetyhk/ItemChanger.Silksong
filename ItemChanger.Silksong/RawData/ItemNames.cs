@@ -48,6 +48,8 @@ public static class ItemNames
     public const string Crest_of_Hunter__Upgrade_1 = "Crest_of_Hunter-Upgrade_1";
     public const string Crest_of_Hunter__Upgrade_2 = "Crest_of_Hunter-Upgrade_2";
     public const string Crest_of_Reaper = "Crest_of_Reaper";
+    public const string Crest_of_Seafarer = "Crest_of_Seafarer";
+    public const string Crest_of_Seafarer__Evolved = "Create_of_Seafarer-Evolved";
     public const string Crest_of_Shaman = "Crest_of_Shaman";
     public const string Crest_of_Wanderer = "Crest_of_Wanderer";
     public const string Crest_of_Witch = "Crest_of_Witch";
@@ -63,11 +65,15 @@ public static class ItemNames
     public const string Delver_s_Drill = "Delver's_Drill";
     public const string Flea_Brew = "Flea_Brew"; // TODO: refill item
     public const string Flintslate = "Flintslate";
+    public const string Lava_Lure = "Lava_Lure";
+    public const string Lifeblood_Lure = "Lifeblood_Lure";
+    public const string Linecaster_And_Lure = "Linecaster_Lure";
     public const string Longpin = "Longpin";
     public const string Needle_Phial = "Needle_Phial";
     public const string Pimpillo = "Pimpillo";
     public const string Plasmium_Phial = "Plasmium_Phial"; // TODO: refill item
     public const string Rosary_Cannon = "Rosary_Cannon";
+    public const string Saltpillo = "Saltpillo";
     public const string Silkshot__Forge_Daughter = "Silkshot-Forge_Daughter";
     public const string Silkshot__Mount_Fay = "Silkshot-Mount_Fay";
     public const string Silkshot__Twelfth_Architect = "Silkshot-Twelfth_Architect";
@@ -82,6 +88,7 @@ public static class ItemNames
     // blue tools
     public const string Claw_Mirror = "Claw_Mirror";
     public const string Claw_Mirrors = "Claw_Mirrors";
+    public const string Deep_Pearl = "Deep_Pearl";
     public const string Druid_s_Eye = "Druid's_Eye";
     public const string Druid_s_Eyes = "Druid's_Eyes";
     public const string Egg_of_Flealia = "Egg_of_Flealia";
@@ -95,6 +102,7 @@ public static class ItemNames
     public const string Pollip_Pouch = "Pollip_Pouch";
     public const string Quick_Sling = "Quick_Sling";
     public const string Reserve_Bind = "Reserve_Bind";
+    public const string Salt_Satchel = "Salt_Satchel";
     public const string Sawtooth_Circlet = "Sawtooth_Circlet";
     public const string Snitch_Pick = "Snitch_Pick";
     public const string Spool_Extender = "Spool_Extender";
@@ -117,6 +125,7 @@ public static class ItemNames
     public const string Silkspeed_Anklets = "Silkspeed_Anklets";
     public const string Spider_Strings = "Spider_Strings";
     public const string Thief_s_Mark = "Thief's_Mark";
+    public const string Trextant = "Trextant";
     public const string Weighted_Belt = "Weighted_Belt";
 
     // silk hearts
@@ -150,12 +159,15 @@ public static class ItemNames
 
     // keys
     public const string Architect_s_Key = "Architect's_Key";
+    public const string Bedchamber_Key = "Bedchamber_Key";
     public const string Bellhome_Key = "Bellhome_Key";
+    public const string Brig_Key = "Brig_Key";
     public const string Craw_Summons = "Craw_Summons";
     public const string Diving_Bell_Key = "Diving_Bell_Key";
     public const string Key_of_Apostate = "Key_of_Apostate";
     public const string Key_of_Heretic = "Key_of_Heretic";
     public const string Key_of_Indolent = "Key_of_Indolent";
+    public const string Researcher_s_Key = "Researcher's_Key";
     public const string Simple_Key = "Simple_Key";
     public const string Surgeon_s_Key = "Surgeon's_Key";
     public const string White_Key = "White_Key";
@@ -164,13 +176,16 @@ public static class ItemNames
     public const string Arcane_Egg = "Arcane_Egg"; // Ancient Egg Abyss Middle
     public const string Bone_Scroll__Burning_Bug = "Bone_Scroll-Burning_Bug"; // Bone Record Wisp Top
     public const string Bone_Scroll__Lost_Pilgrim = "Bone_Scroll-Lost_Pilgrim"; // Bone Record Greymoor_flooded_corridor
+    public const string Bone_Scroll__Reeler = "Bone_Scroll-Reeler";  // Bone Record Bay Fort
     public const string Bone_Scroll__Singed_Pilgrim = "Bone_Scroll-Singed_Pilgrim"; // Bone Record Bone_East_14
     public const string Bone_Scroll__Underworker = "Bone_Scroll-Underworker"; // Bone Record Understore_Map_Room
     public const string Choral_Commandment__Eternity = "Choral_Commandment-Eternity"; // Seal Chit City Merchant
     public const string Choral_Commandment__Light = "Choral_Commandment-Light"; // Seal Chit Silk Siphon
+    public const string Choral_Commandment__Plasmium_Surgeon = "Choral_Commandment-Plasmium_Surgeon";  // Seal Chit Bay Mansion Basement
     public const string Choral_Commandment__Surgeon = "Choral_Commandment-Surgeon"; // Seal Chit Ward Corpse
     public const string Choral_Commandment__White_Wyrm = "Choral_Commandment-White_Wyrm"; // Seal Chit Aspid_01
     public const string Psalm_Cylinder__Ascendence_Theme = "Psalm_Cylinder-Ascendence_Theme"; // Psalm Cylinder Hang
+    public const string Psalm_Cylinder__Bay = "Psalm_Cylinder-Bay"; // Psalm Cylinder Bay Kelp Caves
     public const string Psalm_Cylinder__Choir_Voices = "Psalm_Cylinder-Choir_Voices"; // Psalm Cylinder Librarian
     public const string Psalm_Cylinder__Salvation_Theme = "Psalm_Cylinder-Salvation_Theme"; // Psalm Cylinder Grindle
     public const string Psalm_Cylinder__Sermon = "Psalm_Cylinder-Sermon"; // Psalm Cylinder Library Roof
@@ -191,19 +206,25 @@ public static class ItemNames
     public const string Cogwork_Core_Map = "Cogwork_Core_Map";
     public const string Cradle_Map = "Cradle_Map";
     public const string Deep_Docks_Map = "Deep_Docks_Map";
+    public const string Drowned_Depths_Map = "Drowned_Depths_Map";
     public const string Far_Fields_Map = "Far_Fields_Map";
+    public const string Gamorga_Map = "Gamorga_Map";
     public const string Grand_Gate_Map = "Grand_Gate_Map";
     public const string Greymoor_Map = "Greymoor_Map";
     public const string High_Halls_Map = "High_Halls_Map";
     public const string Hunter_s_March_Map = "Hunter's_March_Map";
+    public const string Island_Maps = "Island_Maps";
     public const string Memorium_Map = "Memorium_Map";
     public const string Mosslands_Map = "Mosslands_Map";
     public const string Mount_Fay_Map = "Mount_Fay_Map";
+    public const string Pharloom_Bay_Map = "Pharloom_Bay_Map";
     public const string Putrified_Ducts_Map = "Putrified_Ducts_Map";
     public const string Sands_of_Karak_Map = "Sands_of_Karak_Map";
+    public const string Scourer_s_Fort_Map = "Scourer's_Fort_Map";
     public const string Shellwood_Map = "Shellwood_Map";
     public const string Sinner_s_Road_Map = "Sinner's_Road_Map";
     public const string The_Abyss_Map = "The_Abyss_Map";
+    public const string The_Dauntilus_Map = "The_Dauntilus_Map";
     public const string The_Marrow_Map = "The_Marrow_Map";
     public const string The_Slab_Map = "The_Slab_Map";
     public const string Underworks_Map = "Underworks_Map";
@@ -259,8 +280,11 @@ public static class ItemNames
     public const string Rosary_Bowl = "Rosary_Bowl";
     public const string Rosary_Cache = "Rosary_Cache";
     public const string Rosary_Chest = "Rosary_Chest";
+    public const string Rosary_Clam = "Rosary_Clam";
     public const string Rosary_Event = "Rosary_Event";
     public const string Rosary_Grave = "Rosary_Grave";
+    public const string Rosary_Nest = "Rosary_Nest";
+    public const string Rosary_Net = "Rosary_Net";
     public const string Rosary_Npc = "Rosary_Npc";
     public const string Rosary_Pouch = "Rosary_Pouch";
     public const string Rosary_Rock = "Rosary_Rock";
@@ -270,6 +294,7 @@ public static class ItemNames
     public const string Frayed_Rosary_String = "Frayed_Rosary_String";
     public const string Heavy_Rosary_Necklace = "Heavy_Rosary_Necklace";
     public const string Pale_Rosary_Necklace = "Pale_Rosary_Necklace";
+    public const string Pearl_Cluster = "Pearl_Cluster";
     public const string Rosary_Necklace = "Rosary_Necklace";
     public const string Rosary_String = "Rosary_String";
 
@@ -279,6 +304,7 @@ public static class ItemNames
     public const string Guardian_s_Memento = "Guardian's_Memento";
     public const string Hero_s_Memento = "Hero's_Memento";
     public const string Hunter_s_Memento = "Hunter's_Memento";
+    public const string Reeler_s_Memento = "Reeler's_Memento";
     public const string Sprintmaster_Memento = "Sprintmaster_Memento";
     public const string Surface_Memento = "Surface_Memento";
 
@@ -297,6 +323,10 @@ public static class ItemNames
     public const string Materium = "Materium";
     public const string Personal_Spa = "Personal_Spa";
 
+    // sea swimmer upgrades
+    public const string Bright_Shells = "Bright_Shells";
+    public const string Scourer_s_Flag = "Scourer's_Flag";
+
     // Fast travel
     public const string Bellway__Bone_Bottom = "Bellway-Bone_Bottom";
     public const string Bellway__The_Marrow = "Bellway-The_Marrow";
@@ -310,6 +340,20 @@ public static class ItemNames
     public const string Bellway__Grand_Bellway = "Bellway-Grand_Bellway";
     public const string Bellway__Bilewater = "Bellway-Bilewater";
     public const string Bellway__Putrified_Ducts = "Bellway-Putrified_Ducts";
+    public const string Location_Discovered__Pharloom_Bay = "Location_Discovered-Pharloom_Bay";  // Default item.
+    public const string Location_Discovered__Salty_Shell = "Location_Discovered-Salty_Shell";  // Default item.
+    public const string Location_Discovered__Twin_Isles = "Location_Discovered-Twin_Isles";  // Default item.
+    public const string Location_Discovered__Clambite_Cove = "Location_Discovered-Clambite_Cove";  // Default item.
+    public const string Location_Discovered__Reeler_s_Raft = "Location_Discovered-Reeler's_Raft";
+    public const string Location_Discovered__Sharpshoal_Reef = "Location_Discovered-Sharpshoal_Reef";
+    public const string Location_Discovered__Scourer_s_Fort = "Location_Discovered-Scourer's_Fort";
+    public const string Location_Discovered__Gamorga = "Location_Discovered-Gamorga";  // Accessible by Lightning_Bulb OR Sea_Swimmer.
+    public const string Lightning_Bulb = "Lightning_Bulb";
+    public const string Location_Discovered__The_Pillars = "Location_Discovered-The_Pillars";
+    public const string Location_Discovered__Drowned_Depths = "Location_Discovered-Drowned_Depths";
+    public const string Location_Discovered__Hatchery_Rock = "Location_Discovered-Hatchery_Rock";
+    public const string Location_Discovered__Saltbreak_Manor = "Location_Discovered-Saltbreak_Manor";
+    public const string Seaswimmer = "Seaswimmer";
     public const string Ventrica__Terminus = "Ventrica-Terminus";
     public const string Ventrica__Memorium = "Ventrica-Memorium";
     public const string Ventrica__High_Halls = "Ventrica-High_Halls";
@@ -321,7 +365,12 @@ public static class ItemNames
     // Lore tablets
     public const string Lore_Tablet__Abyss_Top = "Lore_Tablet-Abyss_Top";
     public const string Lore_Tablet__Abyss_Bottom_Left = "Lore_Tablet-Abyss_Bottom_Left";
+    public const string Lore_Tablet__Drowned_Depths = "Lore_Tablet-Drowned_Depths";
     public const string Lore_Tablet__Fleatopia_Weaver_Harp = "Lore_Tablet-Fleatopia_Weaver_Harp";
+    public const string Lore_Tablet__Gamorga_12_Tides = "Lore_Tablet-Gamorga_12_Tides";
+    public const string Lore_Tablet__Gamorga_40_Tides = "Lore_Tablet-Gamorga_40_Tides";
+    public const string Lore_Tablet__Gamorga_90_Tides = "Lore_Tablet-Gamorga_90_Tides";
+    public const string Lore_Tablet__Gamorga_500_Tides = "Lore_Tablet-Gamorga_500_Tides";
     public const string Lore_Tablet__Memorium_Entrance = "Lore_Tablet-Memorium_Entrance";
     public const string Lore_Tablet__Memorium_Orders = "Lore_Tablet-Memorium_Orders";
     public const string Lore_Tablet__Bellhart_East = "Lore_Tablet-Bellhart_East";
@@ -329,6 +378,12 @@ public static class ItemNames
     public const string Lore_Tablet__Marrow_Start = "Lore_Tablet-Marrow_Start";
     public const string Lore_Tablet__Marrow_Top = "Lore_Tablet-Marrow_Top";
     public const string Lore_Tablet__Pilgrims_Rest = "Lore_Tablet-Pilgrims_Rest";
+    public const string Lore_Tablet__Saltbreak_Manor_Discovery = "Lore_Tablet-Saltbreak_Manor_Discovery";
+    public const string Lore_Tablet__Saltbreak_Manor_Entrance_Inner = "Lore_Tablet-Saltbreak_Manor_Entrance_Inner";
+    public const string Lore_Tablet__Saltbreak_Manor_Entrance_Outer = "Lore_Tablet-Saltbreak_Manor_Entrance_Outer";
+    public const string Lore_Tablet__Scourer_s_Fort = "Lore_Tablet-Scourer's_Fort";
+    public const string Lore_Tablet__Sharpshoal_Reef = "Lore_Tablet-Sharpshoal_Reef";
+    public const string Lore_Tablet__The_Dauntilus = "Lore_Tablet-The_Dauntilus";
     public const string Lore_Tablet__Weavenest_Cindril = "Lore_Tablet-Weavenest_Cindril";
     public const string Lore_Tablet__Verdania_End = "Lore_Tablet-Verdania_End";
     public const string Lore_Tablet__Verdania_Fountains = "Lore_Tablet-Verdania_Fountains";
@@ -376,9 +431,13 @@ public static class ItemNames
     public const string Crustnut = "Crustnut";
     public const string Flintgem = "Flintgem";
     public const string Grass_Doll = "Grass_Doll";
+    public const string Groll_Egg = "Groll_Egg";
+    public const string Groll_Feather = "Groll_Feather";
+    public const string Lodestone = "Lodestone";
     public const string Horn_Fragment = "Horn_Fragment";
     public const string Mossberry_Stew = "Mossberry_Stew";
     public const string Pickled_Muckmaggot = "Pickled_Muckmaggot";
+    public const string Squib_Jig = "Squib_Jig";
     public const string Steel_Spines = "Steel_Spines";
     public const string Twisted_Bud = "Twisted_Bud";
 
@@ -450,6 +509,9 @@ public static class ItemNames
     public const string Crest_Slot__Architect__Yellow_Tool = "Crest_Slot__Architect__Yellow_Tool";
     public const string Crest_Slot__Shaman__Blue_Tool = "Crest_Slot__Shaman__Blue_Tool";
     public const string Crest_Slot__Shaman__Silk_Skill = "Crest_Slot__Shaman__Silk_Skill";
+    public const string Crest_Slot__Seafarer__Red_Tool = "Crest_Slot__Seafarer__Red_Tool";
+    public const string Crest_Slot__Seafarer__Blue_Tool = "Crest_Slot__Seafarer__Blue_Tool";
+    public const string Crest_Slot__Seafarer__Yellow_Tool = "Crest_Slot__Seafarer__Yellow_Tool";
 
     // Flea
     public const string Flea = "Flea";
