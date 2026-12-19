@@ -34,7 +34,7 @@ public class TransitionOffsetStartDef : StartDef
     {
         if (obj.Scene.name == SceneName)
         {
-            TransitionPoint tp = GameManager.instance.FindTransitionPoint(GateName, obj.Scene, fallbackToAnyAvailable: true);
+            TransitionPoint tp = GameManager.FindTransitionPoint(GateName, obj.Scene, fallbackToAnyAvailable: true);
             if (tp == null)
             {
                 LogError($"Couldn't find gate {GateName} in scene {SceneName}!");

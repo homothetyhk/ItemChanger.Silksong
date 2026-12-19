@@ -85,7 +85,7 @@ public class BaseGameSavedItem : IValueProvider<SavedItem>
     /// </summary>
     public string GetCollectionDesc() => Value switch
     {
-        ICollectionViewerItem view => view.GetCollectionDesc(), // covers CollectableItem, CollectableRelic, MateriumItem
+        ICollectionViewerItem view => view.GetCollectionDesc(isPrimary: true), // covers CollectableItem, CollectableRelic, MateriumItem
         ToolCrest tc => (string)tc.Description,
         ToolItem ti => (string)ti.Description,
         EnemyJournalRecord ejr => (string)ejr.Description,

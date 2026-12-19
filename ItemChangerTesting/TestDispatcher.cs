@@ -7,19 +7,26 @@ namespace ItemChangerTesting;
 
 internal static class TestDispatcher
 {
-    private static void Init()
+    private static IEnumerator Init()
     {
-        GameManager.instance.profileID = ItemChangerTestingPlugin.Instance.cfgSaveSlot.Value;
-        GameManager.instance.ClearSaveFile(ItemChangerTestingPlugin.Instance.cfgSaveSlot.Value, (b) => { });
-        UIManager.instance.StartCoroutine(UIManager.instance.HideCurrentMenu());
-        ItemChangerHost.Singleton.ActiveProfile?.Dispose();
-        new ItemChangerProfile(host: ItemChangerHost.Singleton);
-        ItemChangerHost.Singleton.ActiveProfile!.Modules.GetOrAdd<ConsistentRandomnessModule>().Seed = 12345;
-    }
+        int saveSlot = ItemChangerTestingPlugin.Instance.cfgSaveSlot.Value;
+        GameManager.instance.profileID = saveSlot;
 
-    private static void Run()
-    {
-        UIManager.instance.StartNewGame(false, false);
+        // Start clearing the save file first so hiding the menu can proceed async.
+        bool? cleared = null;
+        GameManager.instance.ClearSaveFile(saveSlot, b => cleared = b);
+        yield return UIManager.instance.StartCoroutine(UIManager.instance.HideCurrentMenu());
+
+        yield return new WaitUntil(() => cleared.HasValue);
+        if (!cleared!.Value)
+        {
+            ItemChangerTestingPlugin.Instance.Logger.LogError($"Failed to clear save slot {saveSlot}.");
+            yield break;
+        }
+
+        ItemChangerHost.Singleton.ActiveProfile?.Dispose();
+        ItemChangerProfile profile = new(host: ItemChangerHost.Singleton);
+        profile.Modules.GetOrAdd<ConsistentRandomnessModule>().Seed = 12345;
     }
 
     private static IEnumerator StartAfterSQ(Test t)
@@ -33,17 +40,19 @@ internal static class TestDispatcher
         StartTest(t);
     }
 
+    private static IEnumerator StartTestRoutine(Test t)
+    {
+        yield return ItemChangerTestingPlugin.Instance.StartCoroutine(Init());
+        ItemChangerHost.Singleton.ActiveProfile!.Modules.Add(t);
+        t.Setup(new());
+        UIManager.instance.StartNewGame(false, false);
+    }
+
     public static void StartTest(Test t)
     {
         if (!GameManager.instance.IsMenuScene())
-        {
             ItemChangerTestingPlugin.Instance.StartCoroutine(StartAfterSQ(t));
-            return;
-        }
-
-        Init();
-        ItemChangerHost.Singleton.ActiveProfile!.Modules.Add(t);
-        t.Setup(new());
-        Run();
+        else
+            ItemChangerTestingPlugin.Instance.StartCoroutine(StartTestRoutine(t));
     }
 }

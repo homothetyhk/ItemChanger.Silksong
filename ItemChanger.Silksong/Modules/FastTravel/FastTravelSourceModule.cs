@@ -14,7 +14,7 @@ namespace ItemChanger.Silksong.Modules.FastTravel;
 /// <typeparam name="TLocation">Enumeration of fast travel locations.</typeparam>
 /// <typeparam name="TLockerComponent">Non-generic subclass of <see cref="LocationLocker{TLocation}"/>.</typeparam>
 public sealed class FastTravelSourceModule<TLocation, TLockerComponent> : FastTravelSourceModule<TLocation>
-    where TLocation : struct, IComparable
+    where TLocation : struct, Enum, IComparable
     where TLockerComponent : LocationLocker<TLocation>
 {
     protected override void DoLoad()

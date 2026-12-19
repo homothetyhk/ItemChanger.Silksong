@@ -11,7 +11,7 @@ namespace ItemChanger.Silksong.Modules.FastTravel;
 /// Buttons which are already tied to PD bool values are not modified by this module.
 /// </summary>
 [SingletonModule]
-public sealed class CustomFastTravelLocationsModule<TLocation> : Module where TLocation : struct, IComparable
+public sealed class CustomFastTravelLocationsModule<TLocation> : Module where TLocation : struct, Enum, IComparable
 {
     /// <summary>
     /// Locations that have been unlocked.
@@ -81,6 +81,6 @@ public static class CustomFastTravelLocations
     /// Convenience method to invoke <see cref="CustomFastTravelLocationsModule{TLocation}.GetBoolStringForLocation(TLocation)"/>
     /// with type inference.
     /// </summary>
-    public static string GetBoolStringForLocation<TLocation>(TLocation location) where TLocation : struct, IComparable
+    public static string GetBoolStringForLocation<TLocation>(TLocation location) where TLocation : struct, Enum, IComparable
         => CustomFastTravelLocationsModule<TLocation>.GetBoolStringForLocation(location);
 }
