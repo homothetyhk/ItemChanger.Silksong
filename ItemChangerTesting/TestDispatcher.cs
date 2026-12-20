@@ -45,7 +45,7 @@ internal static class TestDispatcher
         yield return ItemChangerTestingPlugin.Instance.StartCoroutine(Init());
         ItemChangerHost.Singleton.ActiveProfile!.Modules.Add(t);
         t.Setup(new());
-        UIManager.instance.StartNewGame(false, false);
+        UIManager.instance.StartNewGame(permaDeath: t.PermadeathMode, bossRush: false);
     }
 
     public static void StartTest(Test t)
@@ -54,5 +54,6 @@ internal static class TestDispatcher
             ItemChangerTestingPlugin.Instance.StartCoroutine(StartAfterSQ(t));
         else
             ItemChangerTestingPlugin.Instance.StartCoroutine(StartTestRoutine(t));
+             return;
     }
 }
