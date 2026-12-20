@@ -32,27 +32,25 @@ public partial class SilksongHost : ItemChangerHost
 
     public override Finder Finder { get; }
 
-    public override IEnumerable<Module> BuildDefaultModules()
-    {
-        return
-        [
-            BossKillsCounterModule.CreateDefault(),
-            new CustomYNEnableModule(),
-            new YNBoxDamageControlModule(),
-            new UIProxyControlBlockerModule(),
-            new SkipEndDialogueAnimModule(),
-            new CrestUIMsgRepairModule(),
-            new ConsistentRandomnessModule(),
-            new MainQuestReflowModule(),
-            new ObstacleHandlerModule(),
-            new ChapelDoorObstacleModule(),
-            new ReusableAbyssEscapeModule(),
-            new RemoveCurrencyCapModule(),
-            new RetainToolsModule(),
-            new RedundantItemReplacementModule(), // for testing Item.Redundant implementations. TODO: Consider removing before release.
-            new SecondSentinelRequireQuestModule(),
-        ];
-    }
+    public override IEnumerable<Module> BuildDefaultModules() =>
+    [
+        BossKillsCounterModule.CreateDefault(),
+        new ChapelDoorObstacleModule(),
+        new ConsistentRandomnessModule(),
+        new CrestUIMsgRepairModule(),
+        new CustomYNEnableModule(),
+        new MainQuestReflowModule(),
+        new ObstacleHandlerModule(),
+        new RedundantItemReplacementModule(), // for testing Item.Redundant implementations. TODO: Consider removing before release.
+        new RemoveCurrencyCapModule(),
+        new RetainToolsModule(),
+        new ReusableAbyssEscapeModule(),
+        new SecondSentinelRequireQuestModule(),
+        new SkipEndDialogueAnimModule(),
+        new Tk2dAnimationAcceleratorModule(),
+        new UIProxyControlBlockerModule(),
+        new YNBoxDamageControlModule(),
+    ];
 
     private LifecycleEvents.Invoker? lifecycleInvoker;
     private GameEvents.Invoker? gameInvoker;

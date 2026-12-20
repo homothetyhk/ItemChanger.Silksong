@@ -6,6 +6,8 @@ using ItemChanger.Items;
 using ItemChanger.Silksong.Assets;
 using ItemChanger.Silksong.Components;
 using ItemChanger.Silksong.Extensions;
+using ItemChanger.Silksong.Items;
+using ItemChanger.Silksong.RawData;
 using ItemChanger.Silksong.Tags;
 using Silksong.FsmUtil;
 using System.Diagnostics.CodeAnalysis;
@@ -145,7 +147,13 @@ public class ChestContainer : Container
         {
             foreach (Item item in info.GiveInfo.Items)
             {
-                if (!item.IsObtained()) ShinyContainer.Spawn(info, item, itemParent, fling: false);
+                if (item.IsObtained())
+                    continue;
+
+                if (item is ICustomFlingItem customFling)
+                    customFling.FlingSelf(info, itemParent, fling: false);
+                else
+                    ShinyContainer.Spawn(info, item, itemParent, fling: false);
             }
         }
     }
