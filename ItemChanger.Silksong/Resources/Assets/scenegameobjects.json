@@ -1,4 +1,20 @@
 {
+  "ASPID_FLEA_FAKE": {
+    "SceneName": "Crawl_06",
+    "ObjPath": "Aspid Collector (3)/Flea"
+  },
+  "ASPID_MOSSBERRY_FAKE_PICKUP": {
+    "SceneName": "Bonetown",
+    "ObjPath": "Black Thread States/Normal World/Aspid Collector (3)/Fake Pickup"
+  },
+  "ASPID_MOSSBERRY_SPRITE": {
+    "SceneName": "Bonetown",
+    "ObjPath": "Black Thread States/Normal World/Aspid Collector (3)/Berry Sprite"
+  },
+  "FAKE_SHINY": {
+    "SceneName": "Slab_04",
+    "ObjPath": "Slab Chain cage_small_break/lamp/Active/Collectable Item Fake"
+  },
   "FLEA_BARREL": {
     "SceneName": "Bone_East_05",
     "ObjPath": "Flea Rescue Barrel"
