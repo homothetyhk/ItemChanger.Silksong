@@ -46,11 +46,12 @@
     <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
     <PackageReference Include="Hamunii.BepInEx.AutoPlugin" Version="2.1.0" PrivateAssets="all" />
-    <PackageReference Include="PolySharp" Version="1.16.0">
+    <PackageReference Include="MonoDetour.HookGen" Version="0.7.19" />
+    <PackageReference Include="PolySharp" Version="1.17.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Silksong.ModMenu" Version="0.8.0" />
+    <PackageReference Include="Silksong.ModMenu" Version="1.0.0" />
     <PackageReference Include="UnityEngine.Modules" Version="6000.0.50" IncludeAssets="compile" />
     <!--If you're unable resolve this dependency, check that you're using the nuget v3 package feed instead of v2.-->
     <PackageReference Include="Silksong.GameLibs" Version="*-*" PrivateAssets="all" />
@@ -62,7 +63,7 @@
       <HintPath>$(SilksongPluginsFolder)/silksong_modding-SilksongPrepatcher/PrepatcherPlugin.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <PackageReference Include="ItemChanger.Core" Version="0.11.0" />
+    <PackageReference Include="ItemChanger.Core" Version="0.12.0" />
   </ItemGroup>
 
   <ItemGroup>

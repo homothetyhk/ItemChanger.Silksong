@@ -79,18 +79,18 @@
     <PackageReference Include="Harmonize" Version="1.0.6" PrivateAssets="all" />
     <PackageReference Include="Hamunii.BepInEx.AutoPlugin" Version="2.1.0" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.27.0" PrivateAssets="all" />
-    <PackageReference Include="MonoDetour" Version="0.7.16" />
-    <PackageReference Include="MonoDetour.HookGen" Version="0.7.14" PrivateAssets="all" />
-    <PackageReference Include="PolySharp" Version="1.16.0">
+    <PackageReference Include="MonoDetour" Version="0.7.19" />
+    <PackageReference Include="MonoDetour.HookGen" Version="0.7.19" PrivateAssets="all" />
+    <PackageReference Include="PolySharp" Version="1.17.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Silksong.ModMenu" Version="0.8.0" />
+    <PackageReference Include="Silksong.ModMenu" Version="1.0.0" />
     <PackageReference Include="UnityEngine.Modules" Version="6000.0.50" IncludeAssets="compile" />
     <PackageReference Include="Silksong.GameLibs" Version="*-*" PrivateAssets="all" />
-    <PackageReference Include="ItemChanger.Core" Version="0.11.0" GeneratePathProperty="true" />
+    <PackageReference Include="ItemChanger.Core" Version="0.12.0" GeneratePathProperty="true" />
     <!--Plugin dependencies-->
-    <PackageReference Include="Silksong.AssetHelper" Version="1.3.2" />
+    <PackageReference Include="Silksong.AssetHelper" Version="1.3.3" />
     <PackageReference Include="Silksong.Benchwarp" Version="1.2.0" Condition="'$(LocalBenchwarp)' == ''" />
     <Reference Include="Benchwarp" Condition="'$(LocalBenchwarp)' != ''">
       <HintPath>$(SilksongPluginsFolder)/homothety-Benchwarp/Benchwarp.dll</HintPath>
@@ -98,7 +98,7 @@
     </Reference>
     <PackageReference Include="Silksong.DataManager" Version="1.2.2" />
     <PackageReference Include="Silksong.FsmUtil" Version="0.3.17" />
-    <PackageReference Include="Silksong.PrepatcherPlugin" Version="1.4.0" Condition="'$(LocalPrepatcher)' == ''" />
+    <PackageReference Include="Silksong.PrepatcherPlugin" Version="2.0.0" Condition="'$(LocalPrepatcher)' == ''" />
     <Reference Include="PrepatcherPlugin" Condition="'$(LocalPrepatcher)' != ''">
       <HintPath>$(SilksongPluginsFolder)/silksong_modding-SilksongPrepatcher/PrepatcherPlugin.dll</HintPath>
       <Private>false</Private>
