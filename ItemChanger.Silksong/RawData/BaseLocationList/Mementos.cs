@@ -28,4 +28,10 @@ internal static partial class BaseLocationList
             Name = LocationNames.Hunter_s_Memento
         }
     };
+
+    public static Location Guardian_s_Memento => new SethFestivalLocation()
+    {
+        SceneName = SceneNames.Aqueduct_05_festival,
+        Name = LocationNames.Guardian_s_Memento,
+    };
 }
