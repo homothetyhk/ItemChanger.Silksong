@@ -21,6 +21,7 @@ public abstract class CurrencyItem : Item
     protected override void DoLoad()
     {
         base.DoLoad();
+        ActiveProfile!.Modules.GetOrAdd<PreserveMemoryCurrencyModule>();
         ActiveProfile!.Modules.GetOrAdd<RemoveCurrencyCapModule>();
         OnGive += CheckMegaFling;
     }
