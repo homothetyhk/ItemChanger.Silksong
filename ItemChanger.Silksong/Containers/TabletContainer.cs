@@ -26,8 +26,11 @@ public class TabletContainer : Container
     {
         info.ApplyTo(obj);
 
-        BasicNPC npc = obj.GetComponent<BasicNPC>();
-        npc.GiveOnFirstTalk.Clear(); // This is not strictly necessary
+        NPCControlBase npc = obj.GetComponent<NPCControlBase>();
+        if (npc is BasicNPC basicNpc)
+        {
+            basicNpc.GiveOnFirstTalk.Clear(); // This is not strictly necessary
+        }
 
         if (info.GiveInfo.Items.All(x => x.IsObtained()))
         {
@@ -39,20 +42,27 @@ public class TabletContainer : Container
 
     protected override void DoLoad()
     {
-        Using(Md.BasicNPCBase.OnStartDialogue.ControlFlowPrefix(OverrideStartLoreDialogue));
+        Using(Md.BasicNPCBase.OnStartDialogue.ControlFlowPrefix(OverrideBasicNpcDialogue));
+        Using(Md.PlayMakerNPC.OnStartDialogue.ControlFlowPrefix(OverridePlayMakerNpcDialogue));
     }
 
     protected override void DoUnload() { }
 
+    private ReturnFlow OverrideBasicNpcDialogue(BasicNPCBase self)
+        => OverrideStartLoreDialogue(self);
+
+    private ReturnFlow OverridePlayMakerNpcDialogue(PlayMakerNPC self)
+        => OverrideStartLoreDialogue(self);
+
     // I'm doing this rather than setting the items in the tablet because
     // we need to avoid showing text
-    private ReturnFlow OverrideStartLoreDialogue(BasicNPCBase self)
+    private ReturnFlow OverrideStartLoreDialogue(NPCControlBase self)
     {
         // TODO - use ContainerInfo in IC.Core
         // ContainerInfo? info = ContainerInfo.FindContainerInfo(self.gameObject);
 
         ContainerInfo? info = ContainerInfo.FindContainerInfo(self.gameObject);
-        
+
         if (info == null)
         {
             return ReturnFlow.None;
@@ -65,22 +75,38 @@ public class TabletContainer : Container
         item.ContainerTransform = self.transform;
 
         item.SupportedMessageTypes = Enums.MessageType.Any;
-        item.Callback = () =>
-        {
-            self.EndDialogue();
-            self.Deactivate(false);
-        };
-        
+        item.Callback = () => FinishDialogue(self, info.GiveInfo.Items.All(x => x.IsObtained()));
+
         if (info.CostInfo is null)
         {
             item.Get();
         }
         else
         {
-            CustomYNEnableModule.Open(() => item.Get(), self.EndDialogue, info.CostInfo.Cost, info.CostInfo.GetUIName());
+            CustomYNEnableModule.Open(
+                () => item.Get(),
+                () => FinishDialogue(self, deactivate: false),
+                info.CostInfo.Cost,
+                info.CostInfo.GetUIName());
         }
-        
+
         return ReturnFlow.SkipOriginal;
+    }
+
+    private static void FinishDialogue(NPCControlBase self, bool deactivate)
+    {
+        self.EndDialogue();
+
+        // PlayMakerNPC.AutoCallEndAction is false, so EndDialogue() skips HeroTalkAnimation.ExitConversation.
+        if (self is PlayMakerNPC)
+        {
+            HeroTalkAnimation.ExitConversation(deactivate ? null : self.EnableInteraction);
+        }
+
+        if (deactivate)
+        {
+            self.Deactivate(false);
+        }
     }
 
     /// <summary>

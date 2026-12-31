@@ -13,7 +13,6 @@ namespace ItemChanger.Silksong.RawData;
 // TODO - think about how/whether the soul particles should appear for needolin tabs
 // TODO - measure elevation of tablets where possible, and add the appropriate DestroyOnContainerReplace tags
 // TODO - custom handling of lib-13b checks? (with plinks at "Desk Inspect and Quill/Group/desk_inspect/inspect plink")
-// TODO - Mushroom tablet (most likely a special location)
 
 internal static partial class BaseLocationList
 {
@@ -67,6 +66,20 @@ internal static partial class BaseLocationList
                 "Caravan_States/Flea_Festival_Intro/weaver_harp_sign (3)/Inspect Region", SceneNames.Aqueduct_05_festival)
                     .WithTag(new FleaFestivalTabletTag()),
         }
+    };
+
+    // Act 3 only (Inspection FSM checks blackThreadWorld)
+    public static Location Lore_Tablet__Mr_Mushroom => new ObjectLocation()
+    {
+        Name = LocationNames.Lore_Tablet__Mr_Mushroom,
+        SceneName = SceneNames.Aqueduct_05,
+        ObjectName = "Mr_Mush_Tablet_St/Mr Mushroom Tablet",
+        Correction = default,
+        Tags = [
+            new OriginalContainerTag() { ContainerType = ContainerNames.Tablet, Force = true },
+            new DisableObjectOnCheckTag() { ObjectPath = "Mr_Mush_Tablet_St/Mr Mushroom Tablet/Lit Parent" },
+            new MrMushroomTabletTag(),
+            ]
     };
 
     public static Location Lore_Tablet__Memorium_Entrance => new ObjectLocation()
