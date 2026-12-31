@@ -76,6 +76,7 @@ public class ChestContainer : Container
         GameObject chest = CreateChest(info);
         chest.name = info.GetGameObjectName("IC Chest");
         ModifyContainerInPlace(chest, info);
+        chest.AddComponent<DropIntoPlace>();
         return chest;
     }
 
