@@ -1,5 +1,7 @@
+using Benchwarp.Data;
 using ItemChanger.Locations;
 using ItemChanger.Silksong.Containers;
+using ItemChanger.Silksong.Locations;
 using ItemChanger.Silksong.Tags;
 
 namespace ItemChanger.Silksong.RawData;
@@ -9,7 +11,6 @@ namespace ItemChanger.Silksong.RawData;
 // "Silk Spool" objects are NOT CollectableItemPickup — FloatInPlace prevents the shiny falling.
 // Shop fragments (Frey, Grindle, Jubilana) are handled via shop locations.
 // Quest fragment (Sherma/"Balm for The Wounded") is handled separately.
-// Flea Caravan fragment is a fleamaster reward — handled separately.
 internal static partial class BaseLocationList
 {
     // Bone_11b is "Bone Bottom: Above the Bone Bottom settlement"
@@ -128,5 +129,11 @@ internal static partial class BaseLocationList
         SceneName = "Arborium_09",
         ObjectName = "Silk Spool",
         Correction = default, // can fall
+    };
+
+    public static Location Spool_Fragment__Flea_Caravan => new MooshkaSpoolLocation
+    {
+        Name = LocationNames.Spool_Fragment__Flea_Caravan,
+        SceneName = SceneNames.Coral_Judge_Arena,
     };
 }

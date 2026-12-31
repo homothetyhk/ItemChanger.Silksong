@@ -143,4 +143,10 @@ internal static partial class BaseLocationList
             Hasten = true,
         },
     };
+
+    public static Location Egg_of_Flealia => new MooshkaEggOfFlealiaLocation
+    {
+        Name = LocationNames.Egg_of_Flealia,
+        SceneName = SceneNames.Aqueduct_05_caravan,
+    };
 }

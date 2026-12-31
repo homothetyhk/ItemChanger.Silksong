@@ -60,4 +60,9 @@ internal static partial class BaseLocationList
         },
     };
 
+    public static Location Tool_Pouch__Mooshka => new MooshkaToolPouchLocation
+    {
+        Name = LocationNames.Tool_Pouch__Mooshka,
+        SceneName = SceneNames.Aqueduct_05_caravan,
+    };
 }
