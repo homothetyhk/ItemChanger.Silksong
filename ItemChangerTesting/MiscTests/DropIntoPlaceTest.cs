@@ -2,7 +2,6 @@ using Benchwarp.Data;
 using ItemChanger.Containers;
 using ItemChanger.Enums;
 using ItemChanger.Locations;
-using ItemChanger.Silksong.Components;
 using ItemChanger.Silksong.Containers;
 using ItemChanger.Silksong.RawData;
 using UnityEngine;
@@ -15,7 +14,7 @@ internal class DropIntoPlaceTest : Test
     {
         Folder = TestFolder.MiscTests,
         MenuName = "DropIntoPlace",
-        MenuDescription = "Spawns a chest above Bonetown's floor to verify DropIntoPlace snaps it flush to terrain.",
+        MenuDescription = "Spawns a chest above Bonetown's floor to verify DropIntoPlace physically drops it onto terrain.",
         Revision = 2026123100,
     };
 
@@ -37,7 +36,6 @@ internal class DropIntoPlaceTest : Test
         var placement = MakeChestPlacement(hc.gameObject.scene.name, pos.x, pos.y);
         ContainerInfo info = ContainerInfo.FromPlacementAndItems(placement, placement.Items, hc.gameObject.scene, ContainerNames.Chest, FlingType.Everywhere);
         GameObject chest = ChestContainer.Instance.GetNewContainer(info);
-        chest.GetComponent<DropIntoPlace>().LogResults = true;
         ChestContainer.Instance.ApplyTargetContext(chest, pos, Vector3.zero);
     }
 
