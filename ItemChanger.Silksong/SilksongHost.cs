@@ -41,6 +41,7 @@ public partial class SilksongHost : ItemChangerHost
         new CustomYNEnableModule(),
         new MainQuestReflowModule(),
         new ObstacleHandlerModule(),
+        new PreserveMemoryCurrencyModule(),
         new RedundantItemReplacementModule(), // for testing Item.Redundant implementations. TODO: Consider removing before release.
         new RemoveCurrencyCapModule(),
         new RetainToolsModule(),

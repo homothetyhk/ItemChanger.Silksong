@@ -22,3 +22,4 @@ using TeamCherry.Localization;
 [assembly: MonoDetourTargets(typeof(InventoryToolCrestList), GenerateControlFlowVariants = true)]
 [assembly: MonoDetourTargets(typeof(InventoryToolCrestSlot))]
 [assembly: MonoDetourTargets(typeof(InventoryItemToolManager), GenerateControlFlowVariants = true)]
+[assembly: MonoDetourTargets(typeof(PlayerData))]
