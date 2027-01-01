@@ -41,6 +41,9 @@ internal static partial class BaseItemList
     public static Item Lore_Tablet__Fleatopia_Weaver_Harp
         => CreateLoreItem(ItemNames.Lore_Tablet__Fleatopia_Weaver_Harp, "Inspect", "WEAVE_WHITE_LAKE");
 
+    public static Item Lore_Tablet__Mr_Mushroom
+        => CreateLoreItem(ItemNames.Lore_Tablet__Mr_Mushroom, "Lore", "MR_MUSH_RIDDLE_TAB");
+
     public static Item Lore_Tablet__Memorium_Entrance
         => CreateLoreItem(ItemNames.Lore_Tablet__Memorium_Entrance, "Inspect", "ARBORIUM_PLAQUE");
 

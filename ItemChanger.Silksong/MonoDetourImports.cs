@@ -8,6 +8,7 @@ using TeamCherry.Localization;
 [assembly: MonoDetourTargets(typeof(InventoryItemConditional))]
 [assembly: MonoDetourTargets(typeof(ListenForTauntV2), GenerateControlFlowVariants = true)]
 [assembly: MonoDetourTargets(typeof(BasicNPCBase), GenerateControlFlowVariants = true)]
+[assembly: MonoDetourTargets(typeof(PlayMakerNPC), GenerateControlFlowVariants = true)]
 [assembly: MonoDetourTargets(typeof(Language), GenerateControlFlowVariants = true)]
 [assembly: MonoDetourTargets(typeof(InteractEvents), GenerateControlFlowVariants = true)]
 [assembly: MonoDetourTargets(typeof(SavedItemDisplay), GenerateControlFlowVariants = true)]
