@@ -1,3 +1,4 @@
+using GlobalEnums;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
 using ItemChanger.Containers;
@@ -76,6 +77,17 @@ public class ChestContainer : Container
         GameObject chest = CreateChest(info);
         chest.name = info.GetGameObjectName("IC Chest");
         ModifyContainerInPlace(chest, info);
+
+        // Collide with terrain while falling without colliding with corpses, etc.
+        chest.layer = (int)PhysLayers.DEFAULT;
+        GameObject? opened = chest.transform.Find("Opened")?.gameObject;
+        if (opened != null) opened.layer = (int)PhysLayers.DEFAULT;
+
+        chest.AddComponent<DropIntoPlace>().OnLand += () =>
+        {
+            chest.layer = (int)PhysLayers.TERRAIN;
+            if (opened != null) opened.layer = (int)PhysLayers.TERRAIN;
+        };
         return chest;
     }
 
