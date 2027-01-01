@@ -11,6 +11,18 @@ namespace ItemChanger.Silksong.RawData;
 
 internal static partial class BaseLocationList
 {
+    public static Location Pale_Oil__Fleatopia => new FleaPinataLocation()
+    {
+        Name = LocationNames.Pale_Oil__Fleatopia,
+        SceneName = SceneNames.Aqueduct_05_festival,
+        ObjectName = FleaPinataLocation.FinalPickupObjectPath,
+        FlingType = Enums.FlingType.Everywhere,
+        Correction = default,
+        // Force Shiny so ObjectLocation modifies Collectable Item Pickup Reward 3 in place,
+        // keeping Rewards FSM's GameObjectIsActive reference and OnPickupEnd -> ITEM GRABBED.
+        Tags = [new OriginalContainerTag() { ContainerType = ContainerNames.Shiny, Force = true }],
+    };
+
     public static Location Hermit_s_Soul => new DualLocation()
     {
         Name = LocationNames.Hermit_s_Soul,
