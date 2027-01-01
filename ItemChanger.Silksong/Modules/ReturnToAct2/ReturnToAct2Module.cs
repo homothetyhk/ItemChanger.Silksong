@@ -190,8 +190,10 @@ public class ReturnToAct2Module : ItemChanger.Modules.Module
 
     private void OnNextSceneLoaded(SceneLoadedEventArgs args)
     {
+        bool needCradleMarker = ReturnDestination == Act2ReturnDestination.Cradle
+            || PlayerData.instance?.respawnMarkerName == CradleReturnMarkerName;
         if (args.Scene.name == DefaultCradleReturnScene
-            && ReturnDestination == Act2ReturnDestination.Cradle
+            && needCradleMarker
             && args.Scene.FindGameObjectByName(CradleReturnMarkerName) == null)
         {
             RespawnMarker rm = CoordinateStartDef.CreateRespawnMarker(args.Scene, respawnFacingRight: true, DefaultCradleReturnX, DefaultCradleReturnY);
@@ -204,7 +206,9 @@ public class ReturnToAct2Module : ItemChanger.Modules.Module
         }
 
         bool inAct3 = PlayerDataAccess.blackThreadWorld;
-        bool needMarker = inAct3 || ReturnDestination == Act2ReturnDestination.InteractableLocation;
+        bool needMarker = inAct3
+            || ReturnDestination == Act2ReturnDestination.InteractableLocation
+            || PlayerData.instance?.respawnMarkerName == CoordinateStartDef.RESPAWN_MARKER_NAME;
         if (needMarker && args.Scene.FindGameObjectByName(CoordinateStartDef.RESPAWN_MARKER_NAME) == null)
         {
             CoordinateStartDef.CreateRespawnMarker(args.Scene, respawnFacingRight: true, InteractableX, InteractableY);
