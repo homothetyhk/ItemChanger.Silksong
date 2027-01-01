@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 namespace ItemChanger.Silksong.Serialization;
 
 [method: JsonConstructor]
-public class IfThenElseValueProvider<TValue>(IValueProvider<bool> Test, IValueProvider<TValue> TrueValue, IValueProvider<TValue> FalseValue)
+public record IfThenElseValueProvider<TValue>(IValueProvider<bool> Test, IValueProvider<TValue> TrueValue, IValueProvider<TValue> FalseValue)
     : IValueProvider<TValue>
 {
     public IfThenElseValueProvider(IValueProvider<bool> Test, TValue TrueValue, TValue FalseValue)
