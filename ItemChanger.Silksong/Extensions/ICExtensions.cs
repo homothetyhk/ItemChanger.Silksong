@@ -1,5 +1,4 @@
-﻿using HutongGames.PlayMaker;
-using ItemChanger.Containers;
+﻿using ItemChanger.Containers;
 using ItemChanger.Costs;
 using ItemChanger.Enums;
 using ItemChanger.Items;
@@ -7,11 +6,11 @@ using ItemChanger.Locations;
 using ItemChanger.Placements;
 using ItemChanger.Serialization;
 using ItemChanger.Silksong.Containers;
+using ItemChanger.Silksong.Items;
 using ItemChanger.Silksong.RawData;
 using ItemChanger.Silksong.Tags;
 using Newtonsoft.Json;
 using UnityEngine;
-using static ItemChanger.Silksong.Containers.ShinyContainer;
 
 namespace ItemChanger.Silksong.Extensions;
 
@@ -106,10 +105,11 @@ internal static class ICExtensions
             if (!item.IsObtained())
             {
                 if (item.GiveEarly(containerName))
-                {
                     item.Give(info.GiveInfo.Placement, gi);
-                }
-                else ShinyContainer.Spawn(info, item, transform, fling: info.GiveInfo.FlingType == FlingType.Everywhere);
+                else if (item is ICustomFlingItem customFling)
+                    customFling.FlingSelf(info, transform, fling: info.GiveInfo.FlingType == FlingType.Everywhere);
+                else
+                    ShinyContainer.Spawn(info, item, transform, fling: info.GiveInfo.FlingType == FlingType.Everywhere);
             }
         }
     }

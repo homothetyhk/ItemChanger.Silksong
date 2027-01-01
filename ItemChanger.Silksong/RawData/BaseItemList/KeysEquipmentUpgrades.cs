@@ -13,19 +13,17 @@ internal static partial class BaseItemList
      */
     //TODO: extend ItemChangerCollectableItem class to support separate values for crafting kit and tool pouch
 
-    public static Item Silk_Heart => new PDIntItem
+    public static Item Silk_Heart => new SilkHeartItem
     {
         Name = ItemNames.Silk_Heart,
-        IntName = nameof(PlayerData.silkRegenMax),
-        Amount = 1,
-        Increment = true,
-        UIDef = new MsgUIDef
+        UIDef = new MsgUIDef  // TODO: Upgrade to a Big UI def.
         {
             Name = BaseLanguageStrings.Silk_Heart_Name,
             ShopDesc = BaseLanguageStrings.Silk_Heart_Desc,
             Sprite = BaseAtlasSprites.Silk_Heart
         }
     };
+
     public static Item Mask_Shard => new MaskShardItem
     {
         Name = ItemNames.Mask_Shard,

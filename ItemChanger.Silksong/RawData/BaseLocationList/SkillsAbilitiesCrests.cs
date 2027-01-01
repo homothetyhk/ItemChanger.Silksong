@@ -1,11 +1,15 @@
 using Benchwarp.Data;
+using ItemChanger.Enums;
 using ItemChanger.Locations;
 using ItemChanger.Silksong.Containers;
 using ItemChanger.Silksong.Locations;
 using ItemChanger.Silksong.Serialization;
 using ItemChanger.Silksong.Tags;
+using ItemChanger.Silksong.Tags.SpecialLocationTags;
 using ItemChanger.Tags;
-using ItemChanger.Enums;
+using Silksong.FsmUtil;
+using PrepatcherPlugin;
+using ItemChanger.Silksong.Locations.MultiLocationEnums;
 
 namespace ItemChanger.Silksong.RawData;
 
@@ -162,6 +166,98 @@ internal static partial class BaseLocationList
         FlingType = FlingType.DirectDeposit,
         SpawnPos = new(39, 10)
     };
+
+    public static Location Silk_Heart__Bell_Beast => new DualLocation
+    {
+        Name = LocationNames.Silk_Heart__Bell_Beast,
+        Test = new PDBool(nameof(PlayerData.defeatedBellBeast)),
+        FalseLocation = new SilkHeartBellBeastLocation
+        {
+            Name = LocationNames.Silk_Heart__Bell_Beast,
+            SceneName = SceneNames.Bone_05_boss,
+            ObjectName = "Silk Heart",
+            Correction = default,
+            Tags =
+            [
+                new OriginalContainerTag { ContainerType = ContainerNames.SilkHeart, Force = true },
+                new SilkHeartControlTag { Info = new() { WarpSceneName = SceneNames.Bone_05, PlayerDataBoolName = nameof(PlayerData.defeatedBellBeast) } }
+            ]
+        },
+        TrueLocation = new CoordinateLocation
+        {
+            Name = LocationNames.Silk_Heart__Bell_Beast,
+            SceneName = SceneNames.Bone_05,
+            X = 90f,
+            Y = 5f,
+            Managed = false,
+            ForceDefaultContainer = true,
+            Tags = [new SilkHeartMemoryReturnTag { SceneName = SceneNames.Bone_05, SilkHeartObjectName = "Silk Heart" }]
+        }
+    };
+
+    private static CoordinateLocation SilkHeartLaceRenewableLocation(string sceneName) => new()
+    {
+        Name = LocationNames.Silk_Heart__Lace,
+        SceneName = sceneName,
+        X = 52.5f,
+        Y = 101f,
+        Managed = false,
+        ForceDefaultContainer = true
+    };
+
+    public static Location Silk_Heart__Lace => new MultiLocation<LaceTowerState>
+    {
+        Name = LocationNames.Silk_Heart__Lace,
+        SceneName = SceneNames.Song_Tower_01,
+        Selector = EnumValueProviders.LaceTowerStateProvider,
+        Locations = new Dictionary<LaceTowerState, Location>
+        {
+            [LaceTowerState.Undefeated] = new ObjectLocation
+            {
+                Name = LocationNames.Silk_Heart__Lace,
+                SceneName = SceneNames.Song_Tower_01,
+                ObjectName = "Boss Scene/Silk Heart",
+                Correction = default,
+                Tags =
+                [
+                    new OriginalContainerTag { ContainerType = ContainerNames.SilkHeart, Force = true },
+                    new SilkHeartControlTag { Info = new() { WarpSceneName = SceneNames.Song_Tower_01, PlayerDataBoolName = nameof(PlayerData.defeatedLaceTower) } }
+                ],
+            },
+            [LaceTowerState.Defeated] = SilkHeartLaceRenewableLocation(SceneNames.Song_Tower_01)
+                .WithTag(new SilkHeartMemoryReturnTag { SceneName = SceneNames.Song_Tower_01, SilkHeartObjectName = "Boss Scene/Silk Heart" }),
+            [LaceTowerState.DefeatedAct3] = SilkHeartLaceRenewableLocation(SceneNames.Song_Tower_Destroyed)
+        }
+    };
+
+    public static Location Silk_Heart__Unravelled => new DualLocation
+    {
+        Name = LocationNames.Silk_Heart__Unravelled,
+        Test = new PDBool(nameof(PlayerData.wardBossDefeated)),
+        FalseLocation = new ObjectLocation
+        {
+            Name = LocationNames.Silk_Heart__Unravelled,
+            SceneName = SceneNames.Ward_02,
+            ObjectName = "Boss Scene Parent/Silk Heart",
+            Correction = default,
+            Tags =
+            [
+                new OriginalContainerTag { ContainerType = ContainerNames.SilkHeart, Force = true },
+                new SilkHeartControlTag { Info = new() { WarpSceneName = SceneNames.Ward_02, PlayerDataBoolName = nameof(PlayerData.wardBossDefeated) } }
+            ],
+        },
+        TrueLocation = new CoordinateLocation
+        {
+            Name = LocationNames.Silk_Heart__Unravelled,
+            SceneName = SceneNames.Ward_02,
+            X = 50.5f,
+            Y = 7.5f,
+            Managed = false,
+            ForceDefaultContainer = true,
+            Tags = [new SilkHeartMemoryReturnTag { SceneName = SceneNames.Ward_02, SilkHeartObjectName = "Boss Scene Parent/Silk Heart" }]
+        }
+    };
+
 
     public static Location Silkspear => CreateWeaverCorpseLocation(
         LocationNames.Silkspear,
