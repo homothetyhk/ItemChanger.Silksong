@@ -52,11 +52,34 @@ public class HintBox : MonoBehaviour
     public Func<string?>? GetDisplayText;
     public Action<string>? OnDisplay;
 
+    /// <summary>
+    /// Whether to use colliders.
+    /// </summary>
+    public bool UseColliders = true;
+
     private ILocalisedTextCollection? _currentText;
+
+    public void ShowText(bool show = true)
+    {
+        if (show)
+        {
+            string? s = GetDisplayText?.Invoke();
+            if (!string.IsNullOrEmpty(s))
+            {
+                ClearText();
+                _currentText = new SingleLocalizedText() { text = s };
+
+                NeedolinMsgBox.AddText(_currentText, skipStartDelay: true, maxPriority: true);
+                OnDisplay?.Invoke(s!);
+            }
+        }
+        else
+            ClearText();
+    }
 
     public void OnTriggerEnter2D(Collider2D col)
     {
-        if (!col.CompareTag("Player") || (DisplayTest?.Invoke() == false))
+        if (!UseColliders || !col.CompareTag("Player") || (DisplayTest?.Invoke() == false))
         {
             return;
         }
@@ -74,7 +97,7 @@ public class HintBox : MonoBehaviour
 
     public void OnTriggerExit2D(Collider2D col)
     {
-        if (!col.CompareTag("Player"))
+        if (!UseColliders || !col.CompareTag("Player"))
         {
             return;
         }
@@ -106,7 +129,7 @@ public class HintBox : MonoBehaviour
         }
     }
 
-    private void HideBoxImmediate()
+    private static void HideBoxImmediate()
     {
         NeedolinMsgBox box = NeedolinMsgBox._instance;
 

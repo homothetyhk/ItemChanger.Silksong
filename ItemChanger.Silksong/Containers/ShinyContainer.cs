@@ -10,6 +10,7 @@ using ItemChanger.Silksong.Tags;
 using Silksong.UnityHelper.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
+using UnityHelpers = Silksong.UnityHelper.Extensions.UnityExtensions;
 
 namespace ItemChanger.Silksong.Containers;
 
@@ -45,6 +46,35 @@ public class ShinyContainer : Container
         Default = 0,
     }
 
+    [Flags]
+    public enum RemoveShinyEventFlags
+    {
+        /// <summary>
+        /// Indicates that the item was picked up.
+        /// </summary>
+        OnPickedUp = 1 << 0,
+        /// <summary>
+        /// Clear the 'OnPickup' UnityEvent on the pickup.
+        /// </summary>
+        OnPickup = 1 << 1,
+        /// <summary>
+        /// Clear the 'OnPickupEnd' UnityEvent on the pickup.
+        /// </summary>
+        OnPickupEnd = 1 << 2,
+        /// <summary>
+        /// Clear the 'OnPreviouslyPickedUp' UnityEvent on the pickup.
+        /// </summary>
+        OnPreviouslyPickedUp = 1 << 3,
+        /// <summary>
+        /// Clear all UnityEvents on the pickup.
+        /// </summary>
+        All = 0xfffffff,
+        /// <summary>
+        /// Don't modify the UnityEvents on the pickup.
+        /// </summary>
+        Default = 0,
+    }
+
     public enum ShinyFling
     {
         /// <summary>
@@ -52,6 +82,11 @@ public class ShinyContainer : Container
         /// New shinies have no fling, but fall under the gravity of their rigidbodies (essentially equivalent to Drop).
         /// </summary>
         KeepExisting,
+        /// <summary>
+        /// The shiny has no Rigidbody and should not be given one.
+        /// Its physics are controlled through a parent object or some other mechanism.
+        /// </summary>
+        KeepExistingNoRigidbody,
         /// <summary>
         /// Flings shiny with speed 0, leaving it to fall under its rigidbody's gravity.
         /// </summary>
@@ -82,6 +117,7 @@ public class ShinyContainer : Container
     {
         public ShinyType ShinyType { get; init; } = ShinyType.Normal;
         public ShinyControlFlags ShinyControlFlags { get; init; } = ShinyControlFlags.Default;
+        public RemoveShinyEventFlags RemoveShinyEventFlags { get; init; } = RemoveShinyEventFlags.Default;
         public ShinyFling ShinyFling { get; init; } = ShinyFling.KeepExisting;
     }
 
@@ -144,37 +180,50 @@ public class ShinyContainer : Container
             AllowHazardFloat(obj);
         }
 
+        RemoveShinyEventFlags removeFlags = shinyInfo.RemoveShinyEventFlags;
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPickedUp))
+            shiny.OnPickedUp.RemovePersistentListeners();
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPickup))
+            shiny.OnPickup.RemovePersistentListeners();
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPickupEnd))
+            shiny.OnPickupEnd.RemovePersistentListeners();
+        if (removeFlags.HasFlag(RemoveShinyEventFlags.OnPreviouslyPickedUp))
+            shiny.OnPreviouslyPickedUp.RemovePersistentListeners();
+
         ShinyFling fling = shinyInfo.ShinyFling;
-        Rigidbody2D rb = shiny.gameObject.GetOrAddComponent<Rigidbody2D>();
+        if (fling != ShinyFling.KeepExistingNoRigidbody)
+        {
+            Rigidbody2D rb = shiny.gameObject.GetOrAddComponent<Rigidbody2D>();
 
-        if (fling == ShinyFling.KeepExisting)
-        {
-            // no-op
-        }
-        else if (fling == ShinyFling.FloatInPlace)
-        {
-            shiny.fling = false;
-            rb.bodyType = RigidbodyType2D.Kinematic;
-            shiny.pickupAnim = CollectableItemPickup.PickupAnimations.Stand;
-            // FloatInPlace shinies are already static — the prefab's waitForStoppedMoving
-            // behavior would deactivate interactEvents until the rigidbody settles, but a
-            // kinematic body never moves so we force-activate interactEvents immediately.
-            shiny.gameObject.GetComponent<InteractEvents>()?.Activate();
-
-        }
-        else
-        {
-            shiny.fling = true;
-            rb.bodyType = RigidbodyType2D.Dynamic;
-            shiny.pickupAnim = CollectableItemPickup.PickupAnimations.Normal;
-            shiny.flingDirection = fling switch
+            if (fling == ShinyFling.KeepExisting)
             {
-                ShinyFling.Random => CollectableItemPickup.FlingDirection.Either,
-                ShinyFling.Left => CollectableItemPickup.FlingDirection.Left,
-                ShinyFling.Right => CollectableItemPickup.FlingDirection.Right,
-                ShinyFling.AwayFromHero => CollectableItemPickup.FlingDirection.AwayFromHero,
-                ShinyFling.Drop or _ => CollectableItemPickup.FlingDirection.Drop,
-            };
+                // no-op
+            }
+            else if (fling == ShinyFling.FloatInPlace)
+            {
+                shiny.fling = false;
+                rb.bodyType = RigidbodyType2D.Kinematic;
+                shiny.pickupAnim = CollectableItemPickup.PickupAnimations.Stand;
+                // FloatInPlace shinies are already static — the prefab's waitForStoppedMoving
+                // behavior would deactivate interactEvents until the rigidbody settles, but a
+                // kinematic body never moves so we force-activate interactEvents immediately.
+                shiny.gameObject.GetComponent<InteractEvents>()?.Activate();
+
+            }
+            else
+            {
+                shiny.fling = true;
+                rb.bodyType = RigidbodyType2D.Dynamic;
+                shiny.pickupAnim = CollectableItemPickup.PickupAnimations.Normal;
+                shiny.flingDirection = fling switch
+                {
+                    ShinyFling.Random => CollectableItemPickup.FlingDirection.Either,
+                    ShinyFling.Left => CollectableItemPickup.FlingDirection.Left,
+                    ShinyFling.Right => CollectableItemPickup.FlingDirection.Right,
+                    ShinyFling.AwayFromHero => CollectableItemPickup.FlingDirection.AwayFromHero,
+                    ShinyFling.Drop or _ => CollectableItemPickup.FlingDirection.Drop,
+                };
+            }
         }
 
         Placement placement = info.GiveInfo.Placement;
@@ -214,13 +263,22 @@ public class ShinyContainer : Container
             }
         }
 
+        bool foundColors = false;
+        Color newSpriteColor = Color.white;
+        Color newWaveColor = Color.white;
         foreach (Item icItem in info.GiveInfo.Items)
         {
             foreach (ShinyModifierTag tag in icItem.GetTags<ShinyModifierTag>())
             {
-                tag.ModifyShinyContainer(placement, icItem, obj);
+                tag.ModifyShinyContainer(placement, icItem, shiny);
+                if (!foundColors && tag.GetAlternateColors(out newSpriteColor, out newWaveColor))
+                    foundColors = true;
             }
         }
+
+        // Always set colors in order to unset prior modifications.
+        shiny.GetComponent<SpriteRenderer>().color = newSpriteColor;
+        UnityHelpers.FindChild(obj, "White Wave")!.GetComponent<SpriteRenderer>().color = newWaveColor;
     }
 
     public static void Spawn(ContainerInfo info, Item item, Transform itemParent, bool fling)
