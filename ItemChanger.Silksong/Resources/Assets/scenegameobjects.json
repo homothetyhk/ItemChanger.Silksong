@@ -1,4 +1,28 @@
 {
+  "ANT_ITEM_STRING": {
+    "SceneName": "Bone_East_18b",
+    "ObjPath": "ant_item_string"
+  },
+  "ANT_ROSARY_STRING_8": {
+    "SceneName": "Ant_21",
+    "ObjPath": "ant_rosary_string"
+  },
+  "ANT_ROSARY_STRING_10": {
+    "SceneName": "Bone_East_18",
+    "ObjPath": "ant_rosary_string"
+  },
+  "ANT_ROSARY_STRING_40": {
+    "SceneName": "Ant_21",
+    "ObjPath": "ant_rosary_string_medium Variant"
+  },
+  "ANT_ROSARY_STRING_105": {
+    "SceneName": "Ant_21",
+    "ObjPath": "ant_rosary_string_large (1)"
+  },
+  "ANT_SHELL_SHARD_STRING_11": {
+    "SceneName": "Bone_East_18",
+    "ObjPath": "ant_shell_shard_string"
+  },
   "FLEA_BARREL": {
     "SceneName": "Bone_East_05",
     "ObjPath": "Flea Rescue Barrel"
